@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  font-family: 'Times New Roman', Times, serif;
+  line-height: 1.5;
+}
+h3 {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+p {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+ul, ol {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+li {
+  margin-bottom: 8px;
+}
+</style>
+</head>
+<body>
+
+<h3>CHAPTER 8: CONCLUSION & FUTURE SCOPE</h3>
+
+<h4>8.1 Conclusion</h4>
+<p>The development of the PG Management System (SATYA ELITE) proved to be highly successful in achieving its primary objectives. By implementing a robust SQLite relational database and a responsive frontend powered by the Python Flask framework, the system eradicated the ambiguities of manual tenant and rent tracking. The automated PDF receipt generation mechanism and the centralized dashboard architecture ensure that data integrity is maintained at all times, perfectly reflecting the physical reality of the accommodation facility. SATYA ELITE successfully bridges the gap between digital administration and physical PG management constraints, providing a highly intuitive, premium user experience for both administrators and tenants.</p>
+
+<h4>8.2 Challenges Faced</h4>
+<ul>
+    <li><strong>Template Context Rendering:</strong> Ensuring that dynamic variables, such as live room occupancy rates and total revenue calculations, successfully populated the Jinja2 HTML templates without causing server-side rendering errors when data was missing or newly initialized.</li>
+    <li><strong>Database Connection Management:</strong> Managing complex backend functions for tenant allocation—such as simultaneously updating room occupancy statuses and generating an initial security deposit record—within a single, secure SQLite transaction block to prevent database locking and resource leaks.</li>
+    <li><strong>Routing & Session Logic:</strong> Managing secure authentication flows and dynamically routing users between the public-facing landing page, the tenant self-service portal, and the secure administrative dashboard without session data contamination.</li>
+</ul>
+
+<h4>8.3 Future Improvements</h4>
+<ul>
+    <li><strong>Digital Payment Gateway Integration:</strong> Allowing tenants to pay their monthly rent directly through the application via UPI or card networks, which would automatically update their payment status in the database and bypass manual administrative entry.</li>
+    <li><strong>Automated Maintenance Ticketing:</strong> Expanding the portal to allow tenants to report room issues digitally, automatically alerting local maintenance staff and tracking the resolution timeline.</li>
+    <li><strong>Cloud Deployment & CI/CD:</strong> Migrating the local Python/Flask and SQLite environment to a scalable cloud infrastructure (such as AWS or PythonAnywhere) equipped with automated deployment pipelines and an enterprise database like PostgreSQL.</li>
+    <li><strong>Multi-Property Support:</strong> Expanding the database schema to allow a single administrator or agency to manage multiple geographic PG/hostel branches simultaneously from one unified master dashboard.</li>
+</ul>
+
+<br>
+<h3>REFERENCES</h3>
+<ol>
+    <li>Flask Documentation - Pallets Projects (flask.palletsprojects.com)</li>
+    <li>Python 3 Official Documentation - Python Software Foundation (docs.python.org/3/)</li>
+    <li>SQLite Official Documentation - SQLite Consortium (sqlite.org/docs.html)</li>
+    <li>Jinja Template Designer Documentation - Pallets Projects (jinja.palletsprojects.com)</li>
+    <li>ReportLab User Guide - ReportLab Inc. (Referenced for dynamic PDF billing generation)</li>
+</ol>
+
+</body>
+</html>

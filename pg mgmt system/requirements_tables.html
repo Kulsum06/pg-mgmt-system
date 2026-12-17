@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: 'Times New Roman', Times, serif;
+}
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  font-weight: bold;
+}
+h3 {
+  font-family: 'Times New Roman', Times, serif;
+}
+</style>
+</head>
+<body>
+
+<h3>5.1.1. Hardware Used</h3>
+<table>
+  <tr>
+    <th>Component</th>
+    <th>Specification</th>
+    <th>Suitability for Project</th>
+    <th>Remarks</th>
+  </tr>
+  <tr>
+    <td><b>Laptop / PC Model</b></td>
+    <td>Apple Mac (MacBook Air/Pro) or equivalent Windows/Linux PC</td>
+    <td>Highly Suitable</td>
+    <td>Provides a reliable and stable environment for software development, testing, and continuous local server hosting.</td>
+  </tr>
+  <tr>
+    <td><b>Processor</b></td>
+    <td>Multi-core architecture (Apple Silicon M1/M2/M3 or Intel Core i5/i7, 2.0 GHz or higher)</td>
+    <td>Highly capable</td>
+    <td>Ensures smooth multitasking, rapid execution of background processes, and fast application rendering without bottlenecks.</td>
+  </tr>
+  <tr>
+    <td><b>Random Access Memory (RAM)</b></td>
+    <td>8 GB (Minimum) / 16 GB (Recommended)</td>
+    <td>Very good</td>
+    <td>Ample memory to handle the Integrated Development Environment (IDE), multiple browser tabs, and Python backend scripts simultaneously without experiencing system lag.</td>
+  </tr>
+  <tr>
+    <td><b>Storage Drive</b></td>
+    <td>256 GB or 512 GB Solid State Drive (SSD)</td>
+    <td>Adequate</td>
+    <td>SSD technology ensures extremely fast read/write speeds, accelerating database querying, quick boot times, and rapid loading of application assets.</td>
+  </tr>
+  <tr>
+    <td><b>Display / Monitor</b></td>
+    <td>13-inch or larger display with minimum 1920x1080 (FHD) resolution</td>
+    <td>Fully supported</td>
+    <td>Provides sufficient screen real estate for viewing code and the browser side-by-side, ensuring accurate UI/UX design testing.</td>
+  </tr>
+  <tr>
+    <td><b>Network Adapter</b></td>
+    <td>Standard Wi-Fi 802.11ac / Ethernet</td>
+    <td>Required</td>
+    <td>Essential for downloading dependencies, referencing documentation, and interacting with version control systems.</td>
+  </tr>
+  <tr>
+    <td><b>Input Devices</b></td>
+    <td>Standard Keyboard and Trackpad/Mouse</td>
+    <td>Required</td>
+    <td>Standard human-interface devices required for efficient code input and interface navigation.</td>
+  </tr>
+</table>
+
+<br>
+
+<h3>5.1.2. Software Used</h3>
+<table>
+  <tr>
+    <th>Component</th>
+    <th>Specification</th>
+    <th>Purpose</th>
+  </tr>
+  <tr>
+    <td><b>Operating System</b></td>
+    <td>macOS / Windows 10/11 / Linux</td>
+    <td>Provides the foundational environment and system calls necessary to execute Python and related development tools.</td>
+  </tr>
+  <tr>
+    <td><b>Code Editor / IDE</b></td>
+    <td>Visual Studio Code (VS Code) / PyCharm</td>
+    <td>Advanced text editor used for writing, formatting, editing, and debugging the project codebase. Includes syntax highlighting and extensions.</td>
+  </tr>
+  <tr>
+    <td><b>Web Browser</b></td>
+    <td>Google Chrome / Apple Safari / Mozilla Firefox</td>
+    <td>Used for rendering the frontend, testing responsive design, and utilizing built-in developer tools for debugging JavaScript and network requests.</td>
+  </tr>
+  <tr>
+    <td><b>Database Management Tool</b></td>
+    <td>DB Browser for SQLite</td>
+    <td>A high-quality, visual, open-source tool to create, design, edit, and inspect database files compatible with SQLite without using the command line.</td>
+  </tr>
+  <tr>
+    <td><b>Terminal / Command Line Interface</b></td>
+    <td>macOS Terminal (zsh) / Command Prompt</td>
+    <td>Used for executing system commands, managing package installations via pip, running database migrations, and launching the Flask local development server.</td>
+  </tr>
+  <tr>
+    <td><b>Virtual Environment Manager</b></td>
+    <td>Python `venv`</td>
+    <td>Creates an isolated environment for the project, ensuring that dependencies and library versions do not conflict with other system-wide Python projects.</td>
+  </tr>
+  <tr>
+    <td><b>Package Manager</b></td>
+    <td>`pip` (Pip Installs Packages)</td>
+    <td>The standard package installer for Python, utilized to install, upgrade, and remove external libraries such as Flask, Jinja2, and ReportLab.</td>
+  </tr>
+</table>
+
+<br>
+
+<h3>5.1.3. Programming Languages & Technologies Used</h3>
+<table>
+  <tr>
+    <th>Technology</th>
+    <th>Specification</th>
+    <th>Role in Project</th>
+  </tr>
+  <tr>
+    <td><b>Backend Programming Language</b></td>
+    <td>Python 3.x</td>
+    <td>The core, high-level programming language used to construct the server-side architecture, define application logic, handle file I/O operations, and manage secure database connections.</td>
+  </tr>
+  <tr>
+    <td><b>Web Application Framework</b></td>
+    <td>Flask</td>
+    <td>A lightweight and flexible Python micro-framework. It is responsible for handling HTTP requests/responses, routing URLs to appropriate python functions, and managing user sessions.</td>
+  </tr>
+  <tr>
+    <td><b>Frontend Markup Language</b></td>
+    <td>HTML5 (HyperText Markup Language)</td>
+    <td>Used to define the structural skeleton of the web application, creating forms, tables, input fields, and layout containers for the user interface.</td>
+  </tr>
+  <tr>
+    <td><b>Frontend Styling Language</b></td>
+    <td>CSS3 (Cascading Style Sheets)</td>
+    <td>Applied to control the visual presentation of the HTML elements. It manages colors, typography, spacing, responsive layouts, and overall application aesthetics.</td>
+  </tr>
+  <tr>
+    <td><b>Frontend Scripting Language</b></td>
+    <td>JavaScript (ES6+)</td>
+    <td>Implemented for client-side interactivity, form validations, dynamic content updates without page reloads, and enhancing the overall user experience.</td>
+  </tr>
+  <tr>
+    <td><b>Database Engine</b></td>
+    <td>SQLite3</td>
+    <td>A serverless, zero-configuration, transactional relational database engine. Used as the primary data store for persistent information including tenant details, room availability, and transaction records.</td>
+  </tr>
+  <tr>
+    <td><b>Template Rendering Engine</b></td>
+    <td>Jinja2</td>
+    <td>A modern and designer-friendly templating language for Python, integrated directly with Flask. It dynamically generates HTML pages by injecting backend variables, loops, and conditional logic into the templates.</td>
+  </tr>
+  <tr>
+    <td><b>PDF Generation Library</b></td>
+    <td>ReportLab (via Flask implementation)</td>
+    <td>An open-source Python library used dynamically generate standardized, itemized PDF billing receipts for tenants upon successful registration and payment.</td>
+  </tr>
+</table>
+
+</body>
+</html>

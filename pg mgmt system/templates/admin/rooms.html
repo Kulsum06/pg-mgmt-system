@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header" data-aos="fade-down">
+    <div>
+        <h1>Room Management</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.2rem;">{{ rooms|length }} total rooms</p>
+    </div>
+    <a href="{{ url_for('admin_add_room') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add New Room</a>
+</div>
+
+<!-- Room Cards Grid -->
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:1.25rem;">
+    {% for room in rooms %}
+    <div class="card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 40 }}" style="padding:0; overflow:hidden;">
+        <!-- Color bar by status -->
+        <div style="height:5px; background:{% if room.status=='Occupied' %}linear-gradient(90deg,#6366f1,#818cf8){% elif room.status=='Vacant' %}linear-gradient(90deg,#10b981,#34d399){% else %}linear-gradient(90deg,#ef4444,#f87171){% endif %};"></div>
+
+        <div style="padding:1.4rem;">
+            <!-- Header -->
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+                <div>
+                    <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.4rem; font-weight:800; color:var(--text-primary);">{{ room.room_number }}</div>
+                    <div style="font-size:0.78rem; color:var(--text-muted); margin-top:1px;">Floor {{ room.floor }}</div>
+                </div>
+                {% if room.status == 'Occupied' %}
+                    <span class="badge badge-info">Occupied</span>
+                {% elif room.status == 'Vacant' %}
+                    <span class="badge badge-success">Vacant</span>
+                {% else %}
+                    <span class="badge badge-danger">{{ room.status }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Details -->
+            <div style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.84rem; color:var(--text-secondary); margin-bottom:1.2rem;">
+                <div style="display:flex; justify-content:space-between;">
+                    <span><i class="fa-solid fa-bed" style="width:14px; color:var(--text-muted);"></i> Type</span>
+                    <span style="font-weight:600; color:var(--text-primary);">{{ room.room_type }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span><i class="fa-solid fa-snowflake" style="width:14px; color:var(--text-muted);"></i> AC</span>
+                    <span style="font-weight:600; color:{% if room.is_ac %}var(--primary){% else %}var(--text-muted){% endif %};">{{ 'Yes' if room.is_ac else 'No' }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding-top:0.5rem; border-top:1px solid var(--border);">
+                    <span style="font-weight:600; color:var(--text-muted);">Monthly Rent</span>
+                    <span style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.05rem; font-weight:800; color:var(--primary);">₹{{ "%.0f"|format(room.monthly_rent) }}</span>
+                </div>
+            </div>
+
+            <!-- Action -->
+            <a href="{{ url_for('admin_edit_room', room_id=room.room_id) }}" class="btn btn-secondary" style="width:100%; font-size:0.82rem; text-align:center;">
+                <i class="fa-solid fa-pen"></i> Edit Room
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div style="grid-column:1/-1; text-align:center; padding:4rem; color:var(--text-muted);">
+        <i class="fa-solid fa-door-open" style="font-size:3rem; opacity:0.3; display:block; margin-bottom:1rem;"></i>
+        No rooms found. Add your first room to get started.
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

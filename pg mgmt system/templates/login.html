@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATYA ELITE | Sign In</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.min.css">
+    <style>
+        body.login-page {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating orbs */
+        body.login-page::before, body.login-page::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+        body.login-page::before {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #6366f1, transparent);
+            top: -100px; left: -100px;
+        }
+        body.login-page::after {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #10b981, transparent);
+            bottom: -80px; right: -80px;
+            animation-delay: -4s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50%       { transform: translateY(-30px) scale(1.05); }
+        }
+
+        .login-wrap {
+            width: 100%;
+            max-width: 440px;
+            padding: 2.5rem;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 32px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo .icon-wrap {
+            width: 64px; height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.8rem; color: white;
+            box-shadow: 0 8px 24px rgba(99,102,241,0.4);
+        }
+
+        .login-logo h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .login-logo p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.88rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Role Tabs */
+        .role-tabs {
+            display: flex;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 1.75rem;
+            gap: 4px;
+        }
+
+        .role-tab {
+            flex: 1;
+            padding: 0.55rem;
+            text-align: center;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            user-select: none;
+        }
+
+        .role-tab.active {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(99,102,241,0.4);
+        }
+
+        /* Input Fields */
+        .lf-group { margin-bottom: 1.1rem; }
+
+        .lf-group label {
+            display: block;
+            color: rgba(255,255,255,0.65);
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 0.45rem;
+        }
+
+        .lf-input-wrap {
+            position: relative;
+        }
+
+        .lf-input-wrap i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.35);
+            font-size: 0.9rem;
+        }
+
+        .lf-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.6rem;
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .lf-input::placeholder { color: rgba(255,255,255,0.3); }
+
+        .lf-input:focus {
+            border-color: rgba(99,102,241,0.7);
+            background: rgba(99,102,241,0.08);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+        }
+
+        /* Fix select option color */
+        .lf-input option { background: #302b63; color: #fff; }
+
+        .btn-login {
+            width: 100%;
+            padding: 0.85rem;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.2px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+            margin-top: 0.5rem;
+            font-family: inherit;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.5);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .login-footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body class="login-page" data-theme="dark">
+
+    <div class="login-wrap" data-aos="fade-up" data-aos-duration="700">
+        <!-- Logo -->
+        <div class="login-logo">
+            <div class="icon-wrap"><i class="fa-solid fa-house-chimney"></i></div>
+            <h1>SATYA ELITE</h1>
+            <p>PG Management System</p>
+        </div>
+
+        <!-- Role Tabs -->
+        <div class="role-tabs">
+            <div class="role-tab active" id="tab-admin" onclick="switchRole('admin')">
+                <i class="fa-solid fa-user-shield"></i> Admin
+            </div>
+            <div class="role-tab" id="tab-tenant" onclick="switchRole('tenant')">
+                <i class="fa-solid fa-user"></i> Tenant
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form method="POST" action="{{ url_for('login') }}">
+            <input type="hidden" name="user_type" id="user_type_input" value="admin">
+
+            <!-- Phone (tenant only) -->
+            <div class="lf-group" id="phone_group" style="display:none;">
+                <label>Phone Number</label>
+                <div class="lf-input-wrap">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="text" name="phone" id="phone" class="lf-input" placeholder="+91 9876543210">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="lf-group">
+                <label>Password</label>
+                <div class="lf-input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" id="password" class="lf-input" placeholder="Enter your password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">
+                Sign In &nbsp;<i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <a href="{{ url_for('public_index') }}">← Back to Homepage</a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
+    <script>
+        AOS.init({ duration: 700, once: true });
+
+        function switchRole(role) {
+            document.getElementById('user_type_input').value = role;
+            document.getElementById('tab-admin').classList.toggle('active', role === 'admin');
+            document.getElementById('tab-tenant').classList.toggle('active', role === 'tenant');
+            const pg = document.getElementById('phone_group');
+            const ph = document.getElementById('phone');
+            if (role === 'tenant') {
+                pg.style.display = 'block'; ph.required = true;
+            } else {
+                pg.style.display = 'none'; ph.required = false;
+            }
+        }
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                Swal.fire({
+                    icon: '{{ "error" if category in ["error","danger"] else "success" }}',
+                    title: '{{ message }}',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3500,
+                    timerProgressBar: true
+                });
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </script>
+</body>
+</html>

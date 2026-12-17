@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header" data-aos="fade-down">
+    <div>
+        <h1>Edit Room</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.2rem;">
+            Editing: <strong style="color:var(--primary);">Room {{ room.room_number }}</strong> &nbsp;·&nbsp; Floor {{ room.floor }}
+        </p>
+    </div>
+    <a href="{{ url_for('admin_rooms') }}" class="btn btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Back to Rooms
+    </a>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 300px; gap:1.5rem; align-items:start;" data-aos="fade-up">
+
+    <!-- ── Edit Form ── -->
+    <div class="card" style="padding:2rem;">
+        <form method="POST" action="{{ url_for('admin_edit_room', room_id=room.room_id) }}">
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+
+                <!-- Room Number -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-door-open" style="color:var(--primary); margin-right:0.4rem;"></i>Room Number</label>
+                    <input type="text" name="room_number" value="{{ room.room_number }}" required>
+                </div>
+
+                <!-- Floor -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-building" style="color:var(--primary); margin-right:0.4rem;"></i>Floor</label>
+                    <input type="number" name="floor" value="{{ room.floor }}" min="0" required>
+                </div>
+
+                <!-- Room Type -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-bed" style="color:var(--primary); margin-right:0.4rem;"></i>Room Type</label>
+                    <select name="room_type">
+                        <option value="Single"  {% if room.room_type == 'Single' %}selected{% endif %}>Single</option>
+                        <option value="Double"  {% if room.room_type == 'Double' %}selected{% endif %}>Double</option>
+                        <option value="Triple"  {% if room.room_type == 'Triple' %}selected{% endif %}>Triple</option>
+                        <option value="Dormitory" {% if room.room_type == 'Dormitory' %}selected{% endif %}>Dormitory</option>
+                    </select>
+                </div>
+
+                <!-- Monthly Rent -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-indian-rupee-sign" style="color:var(--secondary); margin-right:0.4rem;"></i>Monthly Rent (₹)</label>
+                    <input type="number" name="monthly_rent" value="{{ room.monthly_rent }}" step="0.01" min="0" required>
+                </div>
+
+                <!-- Status -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-circle-dot" style="color:var(--primary); margin-right:0.4rem;"></i>Status</label>
+                    <select name="status">
+                        <option value="Vacant"   {% if room.status == 'Vacant' %}selected{% endif %}>Vacant</option>
+                        <option value="Occupied" {% if room.status == 'Occupied' %}selected{% endif %}>Occupied</option>
+                        <option value="Maintenance" {% if room.status == 'Maintenance' %}selected{% endif %}>Under Maintenance</option>
+                    </select>
+                </div>
+
+                <!-- AC Toggle -->
+                <div class="form-group" style="display:flex; flex-direction:column; justify-content:flex-end;">
+                    <label><i class="fa-solid fa-snowflake" style="color:#60a5fa; margin-right:0.4rem;"></i>Air Conditioning</label>
+                    <label style="display:flex; align-items:center; gap:0.75rem; cursor:pointer; margin-top:0.5rem;">
+                        <div style="position:relative;">
+                            <input type="checkbox" name="is_ac" id="is_ac" {% if room.is_ac %}checked{% endif %} style="opacity:0; width:0; height:0; position:absolute;">
+                            <div id="ac-toggle-track" onclick="toggleAC()" style="
+                                width:48px; height:26px; border-radius:13px; cursor:pointer;
+                                background:{% if room.is_ac %}#6366f1{% else %}var(--border){% endif %};
+                                transition:background 0.3s ease; position:relative;
+                            ">
+                                <div id="ac-toggle-thumb" style="
+                                    position:absolute; top:3px;
+                                    left:{% if room.is_ac %}23px{% else %}3px{% endif %};
+                                    width:20px; height:20px; border-radius:50%;
+                                    background:white; transition:left 0.3s ease;
+                                    box-shadow:0 1px 4px rgba(0,0,0,0.2);
+                                "></div>
+                            </div>
+                        </div>
+                        <span id="ac-label" style="font-size:0.9rem; font-weight:500; color:var(--text-secondary);">{{ 'AC Room' if room.is_ac else 'Non-AC Room' }}</span>
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- Description (full width) -->
+            <div class="form-group" style="margin-top:0.5rem;">
+                <label><i class="fa-solid fa-align-left" style="color:var(--text-muted); margin-right:0.4rem;"></i>Description (Optional)</label>
+                <textarea name="description" rows="3" placeholder="e.g. Corner room with balcony, great view...">{{ room.description or '' }}</textarea>
+            </div>
+
+            <!-- Submit -->
+            <div style="display:flex; gap:1rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+                <button type="submit" class="btn btn-primary" style="flex:1; padding:0.85rem;">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                </button>
+                <a href="{{ url_for('admin_rooms') }}" class="btn btn-secondary" style="padding:0.85rem 1.5rem;">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- ── Sidebar ── -->
+    <div style="display:flex; flex-direction:column; gap:1.25rem;">
+
+        <!-- Room Preview Card -->
+        <div class="card" style="padding:0; overflow:hidden;">
+            <div style="height:6px; background:{% if room.status=='Occupied' %}linear-gradient(90deg,#6366f1,#818cf8){% elif room.status=='Vacant' %}linear-gradient(90deg,#10b981,#34d399){% else %}linear-gradient(90deg,#ef4444,#f87171){% endif %};"></div>
+            <div style="padding:1.5rem; text-align:center;">
+                <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:2.5rem; font-weight:800; color:var(--primary); line-height:1;">{{ room.room_number }}</div>
+                <div style="color:var(--text-muted); font-size:0.82rem; margin-top:0.3rem;">Floor {{ room.floor }}</div>
+                <div style="margin-top:0.75rem;">
+                    {% if room.status == 'Occupied' %}<span class="badge badge-info">Occupied</span>
+                    {% elif room.status == 'Vacant' %}<span class="badge badge-success">Vacant</span>
+                    {% else %}<span class="badge badge-danger">{{ room.status }}</span>{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Details -->
+        <div class="card" style="padding:1.5rem;">
+            <div style="font-weight:700; color:var(--text-primary); margin-bottom:1rem; font-size:0.9rem;">
+                <i class="fa-solid fa-circle-info" style="color:var(--primary);"></i> Current Details
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.7rem; font-size:0.84rem;">
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:0.6rem;">
+                    <span style="color:var(--text-muted);">Type</span>
+                    <span style="font-weight:600; color:var(--text-primary);">{{ room.room_type }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:0.6rem;">
+                    <span style="color:var(--text-muted);">AC</span>
+                    <span style="font-weight:600; color:{% if room.is_ac %}var(--primary){% else %}var(--text-muted){% endif %};">{{ 'Yes ❄️' if room.is_ac else 'No' }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:var(--text-muted);">Monthly Rent</span>
+                    <span style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; color:var(--primary); font-size:1rem;">₹{{ "%.0f"|format(room.monthly_rent) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Room Image Preview -->
+        <div class="card" style="padding:0; overflow:hidden;">
+            <img src="{{ url_for('static', filename='images/natural_room.png') }}" alt="Room {{ room.room_number }}"
+                 style="width:100%; height:160px; object-fit:cover; display:block;">
+            <div style="padding:0.75rem 1rem; font-size:0.78rem; color:var(--text-muted); text-align:center;">
+                Room photo preview
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function toggleAC() {
+    const cb = document.getElementById('is_ac');
+    const track = document.getElementById('ac-toggle-track');
+    const thumb = document.getElementById('ac-toggle-thumb');
+    const label = document.getElementById('ac-label');
+    cb.checked = !cb.checked;
+    if (cb.checked) {
+        track.style.background = '#6366f1';
+        thumb.style.left = '23px';
+        label.textContent = 'AC Room';
+    } else {
+        track.style.background = 'var(--border)';
+        thumb.style.left = '3px';
+        label.textContent = 'Non-AC Room';
+    }
+}
+</script>
+{% endblock %}

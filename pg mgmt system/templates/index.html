@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SATYA ELITE – Premium PG accommodations with modern amenities, 24/7 security, and easy online management.">
+<title>SATYA ELITE | Premium PG Accommodations</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}?v=1.1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.min.css">
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="lp-nav" id="mainNav">
+  <div class="lp-logo"><i class="fa-solid fa-house-chimney-window"></i> SATYA ELITE</div>
+  <div class="lp-links">
+    <a href="#features">Features</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="{{ url_for('login') }}" class="lp-btn">Member Login</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-aos="fade-down"><i class="fa-solid fa-bolt"></i> Elevate Your Living Experience</div>
+    <h1 data-aos="fade-up" data-aos-delay="100">Modern Living,<br>Perfectly Refined.</h1>
+    <p data-aos="fade-up" data-aos-delay="200">Discover SATYA ELITE — where premium comfort meets seamless community. Luxury shared spaces designed for the modern lifestyle.</p>
+    <div class="hero-btns" data-aos="fade-up" data-aos-delay="300">
+      <a href="#rooms" class="btn-hero btn-hero-primary">Explore Rooms</a>
+      <a href="#book" class="btn-hero btn-hero-ghost">Book Virtual Tour</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FEATURES ══ -->
+<section class="section" id="features">
+  <div class="section-inner">
+    <div data-aos="fade-up">
+      <span class="section-tag">Elite Living</span>
+      <h2 class="section-title">Designed for your<br>highest standard.</h2>
+      <p class="section-sub">Every detail curated to provide a seamless, luxury shared living experience.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-aos="fade-up">
+        <div class="feature-icon"><i class="fa-solid fa-wifi"></i></div>
+        <h3>Ultra-Fast Fiber</h3>
+        <p>Gigabit-speed connectivity across the entire building for work, study, and 4K streaming.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Total Security</h3>
+        <p>Biometric access, 24/7 AI-monitored surveillance, and professional on-site security staff.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon"><i class="fa-solid fa-bowl-food"></i></div>
+        <h3>Gourmet Dining</h3>
+        <p>Hygienic, chef-prepared meals served in a modern dining setting with diverse menu options.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon"><i class="fa-solid fa-snowflake"></i></div>
+        <h3>Climate Control</h3>
+        <p>Individually managed AC systems in every room to ensure your perfect comfort year-round.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Concierge Care</h3>
+        <p>Daily professional housekeeping and on-demand maintenance to keep your space pristine.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Smart Ecosystem</h3>
+        <p>A fully integrated digital platform to manage payments, requests, and community updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROPERTY GALLERY ══ -->
+<section class="section alt-bg" id="gallery">
+  <div class="section-inner">
+    <div data-aos="fade-up" style="text-align:center;">
+      <span class="section-tag">Visual Tour</span>
+      <h2 class="section-title">Experience SATYA ELITE.</h2>
+      <p class="section-sub" style="margin:0 auto 4rem;">A curated look at our spaces, from private sanctuaries to vibrant common grounds.</p>
+    </div>
+    <div class="gallery-grid" data-aos="zoom-in">
+      <div class="gallery-item gi-large">
+        <img src="{{ url_for('static', filename='images/natural_room.png') }}" alt="Room">
+        <div class="gi-overlay"><span>Premium Rooms</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/natural_common.png') }}" alt="Common Area">
+        <div class="gi-overlay"><span>Common Spaces</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/natural_exterior.png') }}" alt="Building">
+        <div class="gi-overlay"><span>Building Exterior</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/natural_room.png') }}" alt="Bed">
+        <div class="gi-overlay"><span>Comfortable Beds</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/natural_common.png') }}" alt="Dining">
+        <div class="gi-overlay"><span>Dining Areas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RENT CALCULATOR ══ -->
+<section class="section alt-bg">
+  <div class="section-inner">
+    <div class="calc-grid">
+      <div data-aos="fade-right">
+        <span class="section-tag">Budget Planner</span>
+        <h2 class="section-title">Estimate your<br>monthly stay.</h2>
+        <p class="section-sub">Instantly calculate your rent based on room sharing and AC preferences.</p>
+      </div>
+      <div class="calc-card" data-aos="fade-left">
+        <div class="calc-row">
+          <label>Sharing</label>
+          <div class="calc-toggle-group">
+            <button class="calc-toggle active" onclick="setSharing('Single', this)">Single</button>
+            <button class="calc-toggle" onclick="setSharing('Double', this)">Double</button>
+            <button class="calc-toggle" onclick="setSharing('Triple', this)">Triple</button>
+          </div>
+        </div>
+        <div class="calc-row">
+          <label>AC Room</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="acToggle" onchange="updateCalc()">
+            <span class="toggle-knob"></span>
+          </label>
+        </div>
+        <div class="calc-result-total">
+          <span style="font-size: 1rem; color: #64748b;">Est. Rent</span>
+          <span id="totalRent">₹12,000</span>
+        </div>
+        <a href="#book" class="calc-cta">Reserve Room Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEARBY LANDMARKS ══ -->
+<section class="section">
+  <div class="section-inner">
+    <div data-aos="fade-up">
+      <span class="section-tag">Convenience</span>
+      <h2 class="section-title">Perfectly Located.</h2>
+    </div>
+    <div class="nearby-grid">
+      <div class="nearby-card" data-aos="fade-up">
+        <div class="nearby-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div>
+          <div class="nearby-name">City University</div>
+          <div class="nearby-dist">0.8 km</div>
+        </div>
+        <div class="nearby-time">5 min</div>
+      </div>
+      <div class="nearby-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="nearby-icon"><i class="fa-solid fa-hospital"></i></div>
+        <div>
+          <div class="nearby-name">City Hospital</div>
+          <div class="nearby-dist">1.2 km</div>
+        </div>
+        <div class="nearby-time">8 min</div>
+      </div>
+      <div class="nearby-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="nearby-icon"><i class="fa-solid fa-train"></i></div>
+        <div>
+          <div class="nearby-name">Metro Station</div>
+          <div class="nearby-dist">0.5 km</div>
+        </div>
+        <div class="nearby-time">3 min</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMPARISON ══ -->
+<section class="section alt-bg">
+  <div class="section-inner">
+    <div data-aos="fade-up" style="text-align:center;">
+      <span class="section-tag">Comparison</span>
+      <h2 class="section-title">The SATYA ELITE Advantage.</h2>
+    </div>
+    <div class="compare-wrap" data-aos="fade-up">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Typical PG</th>
+            <th class="col-us">SATYA ELITE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Fibre WiFi</td><td><i class="fa-solid fa-xmark"></i></td><td class="col-us"><i class="fa-solid fa-check"></i></td></tr>
+          <tr><td>Nutritious Food</td><td><i class="fa-solid fa-xmark"></i></td><td class="col-us"><i class="fa-solid fa-check"></i></td></tr>
+          <tr><td>Biometric Security</td><td><i class="fa-solid fa-xmark"></i></td><td class="col-us"><i class="fa-solid fa-check"></i></td></tr>
+          <tr><td>App-based Tracking</td><td><i class="fa-solid fa-xmark"></i></td><td class="col-us"><i class="fa-solid fa-check"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="section" id="how" style="background:rgba(255,255,255,.02);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);">
+  <div class="section-inner" style="text-align:center;">
+    <div data-aos="fade-up">
+      <span class="section-tag">Simple Process</span>
+      <h2 class="section-title">Move in — in 3 easy steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-aos="fade-up" data-aos-delay="0">
+        <div class="step-num">1</div>
+        <h3>Browse & Select</h3>
+        <p>Explore available rooms, compare prices, and pick the one that suits your budget.</p>
+      </div>
+      <div class="step" data-aos="fade-up" data-aos-delay="100">
+        <div class="step-num">2</div>
+        <h3>Book a Visit</h3>
+        <p>Submit an inquiry, our team will contact you and schedule a quick room tour.</p>
+      </div>
+      <div class="step" data-aos="fade-up" data-aos-delay="200">
+        <div class="step-num">3</div>
+        <h3>Move In & Relax</h3>
+        <p>Complete your agreement, pay the deposit, and settle into your new home!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AVAILABLE ROOMS ══ -->
+<section class="section" id="rooms">
+  <div class="section-inner">
+    <div data-aos="fade-up" style="margin-bottom:0;">
+      <span class="section-tag">Available Now</span>
+      <h2 class="section-title">Find your perfect room.</h2>
+      <p class="section-sub">All rooms are fully furnished and move-in ready. Limited spots available.</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="listing-filters" data-aos="fade-up" data-aos-delay="80">
+      <div class="filter-pill active" onclick="filterRooms('all',this)"><i class="fa-solid fa-th-list"></i> All Rooms</div>
+      <div class="filter-pill" onclick="filterRooms('single',this)"><i class="fa-solid fa-bed"></i> Single</div>
+      <div class="filter-pill" onclick="filterRooms('double',this)"><i class="fa-solid fa-person-shelter"></i> Double</div>
+      <div class="filter-pill" onclick="filterRooms('triple',this)"><i class="fa-solid fa-users"></i> Triple</div>
+      <div class="filter-pill filter-ac" onclick="filterRooms('ac',this)"><i class="fa-solid fa-snowflake"></i> AC Only</div>
+      <div class="filter-sort">
+        <select id="sortRooms" onchange="sortRoomsList()">
+          <option value="default">Sort by: Relevance</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Listing count -->
+    <div class="listing-count" data-aos="fade-up" data-aos-delay="100">
+      <span id="room-count">{{ rooms|length }}</span> Rooms / Hostels Available
+    </div>
+
+    <!-- Room Listing Cards -->
+    <div class="rooms-list" id="rooms-list">
+      {% if rooms %}
+        {% for room in rooms %}
+        <div class="listing-card"
+             data-type="{{ room.room_type|lower }}"
+             data-ac="{{ '1' if room.is_ac else '0' }}"
+             data-price="{{ room.monthly_rent }}"
+             data-aos="fade-up" data-aos-delay="{{ loop.index0 * 60 }}">
+
+          <!-- Image -->
+          <div class="listing-img-wrap">
+            <span class="listing-verified"><i class="fa-solid fa-check-circle"></i> Verified</span>
+            <img src="{{ url_for('static', filename='images/natural_room.png') }}" alt="Room {{ room.room_number }}" class="listing-img">
+            <span class="listing-photo-count"><i class="fa-solid fa-camera"></i> 6 Photos</span>
+          </div>
+
+          <!-- Details -->
+          <div class="listing-details">
+            <div class="listing-top-row">
+              <div>
+                <div class="listing-price">₹{{ "%.0f"|format(room.monthly_rent) }} <span>Onwards</span></div>
+                <span class="listing-avail"><i class="fa-solid fa-circle-check"></i> Beds Available</span>
+              </div>
+              <span class="listing-gender-badge {% if 'girl' in room.description|lower %}badge-girls{% else %}badge-boys{% endif %}">
+                {% if 'girl' in (room.description or '')|lower %}Girls{% else %}Boys/Girls{% endif %}
+              </span>
+            </div>
+
+            <div class="listing-name">
+              SATYA ELITE PG – Room {{ room.room_number }}
+              <span class="listing-loc"><i class="fa-solid fa-location-dot"></i> Floor {{ room.floor }}, Block A <i class="fa-solid fa-circle-check" style="color:#22c55e;font-size:.7rem;"></i></span>
+            </div>
+
+            <!-- Sharing options -->
+            <div class="listing-sharing">
+              <div class="sharing-opt">
+                <div class="sharing-label">{{ room.room_type }} Room {% if room.is_ac %}with AC{% endif %}</div>
+                <div class="sharing-price">₹{{ "%.0f"|format(room.monthly_rent) }}</div>
+              </div>
+              {% if room.room_type == 'Double' or room.room_type == 'Triple' %}
+              <div class="sharing-opt">
+                <div class="sharing-label">Single Occupancy</div>
+                <div class="sharing-price">₹{{ "%.0f"|format(room.monthly_rent * 1.3) }}</div>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Amenity tags -->
+            <div class="listing-amenities">
+              <span class="amenity-tag"><i class="fa-solid fa-wifi"></i> WiFi</span>
+              {% if room.is_ac %}<span class="amenity-tag"><i class="fa-solid fa-snowflake"></i> AC</span>{% endif %}
+              <span class="amenity-tag"><i class="fa-solid fa-utensils"></i> Meals</span>
+              <span class="amenity-tag"><i class="fa-solid fa-shield-halved"></i> Security</span>
+              {% if room.description %}
+              <span class="amenity-more">+4 More</span>
+              {% endif %}
+            </div>
+
+            <!-- Description snippet -->
+            {% if room.description %}
+            <div class="listing-desc">
+              <i class="fa-solid fa-circle-check" style="color:#22c55e;"></i>
+              {{ room.description[:80] }}{% if room.description|length > 80 %}…{% endif %}
+              <a href="#book" class="read-more">Read More</a>
+            </div>
+            {% else %}
+            <div class="listing-desc">
+              <i class="fa-solid fa-circle-check" style="color:#22c55e;"></i>
+              Fully furnished, move-in ready room with all modern amenities.
+              <a href="#book" class="read-more">Read More</a>
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Actions -->
+          <div class="listing-actions">
+            <a href="#book" class="listing-btn-primary">Inquire Now</a>
+            <a href="#book" class="listing-btn-secondary">Contact Owner</a>
+            <a href="#book" class="listing-view-map"><i class="fa-solid fa-map-location-dot"></i> View on map</a>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="listing-empty">
+          <i class="fa-solid fa-door-open"></i>
+          <p>No rooms currently available. Check back soon!</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ SECTION ══ -->
+<section class="section" id="faq">
+  <div class="section-inner">
+    <div data-aos="fade-up" style="text-align:center;">
+      <span class="section-tag">Got Questions?</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q">What documents are required for move-in? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a">We require a valid Govt. ID (Aadhaar/PAN), a proof of work/study, and two passport-sized photographs.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q">Is the security deposit refundable? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a">Yes, the security deposit is fully refundable at the time of vacation, subject to the notice period and room condition.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-q">Can I book a room without visiting? <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a">Yes, you can check availability online and contact us to reserve a room through an online payment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOOKING FORM ══ -->
+<section class="section book-section" id="book">
+  <div class="section-inner">
+    <div class="book-grid">
+      <div class="book-info" data-aos="fade-right">
+        <span class="section-tag">Get In Touch</span>
+        <h2>Ready to move in?<br>Let's talk.</h2>
+        <p>Fill in your details and our team will reach out within 24 hours to schedule a tour and discuss availability.</p>
+        <div class="book-perks">
+          <div class="perk"><i class="fa-solid fa-check-circle"></i> Free room visit & consultation</div>
+          <div class="perk"><i class="fa-solid fa-check-circle"></i> No hidden fees or charges</div>
+          <div class="perk"><i class="fa-solid fa-check-circle"></i> Flexible move-in dates</div>
+          <div class="perk"><i class="fa-solid fa-check-circle"></i> Immediate confirmation</div>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="book-form">
+          <form method="POST" action="{{ url_for('book_pg') }}">
+            <div class="bfg">
+              <label>Full Name</label>
+              <input type="text" name="name" required placeholder="Your full name">
+            </div>
+            <div class="bfg">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" required placeholder="Phone number">
+            </div>
+            <div class="bfg">
+              <label>Property Preference</label>
+              <select name="pg_preference" required>
+                <option value="" disabled selected>Select preference</option>
+                <option value="Boys PG">Boys PG Residence</option>
+                <option value="Girls PG">Girls PG Residence</option>
+                <option value="Co-ed PG">Co-ed Residence</option>
+              </select>
+            </div>
+            <div class="bfg">
+              <label>Message (Optional)</label>
+              <textarea name="message" rows="3" placeholder="Any special requirements..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i> Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="lp-footer">
+  <div class="lp-footer-logo"><i class="fa-solid fa-house-chimney"></i> SATYA ELITE</div>
+  <div class="lp-footer-links">
+    <a href="#features">Features</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#book">Book Now</a>
+    <a href="{{ url_for('login') }}">Login</a>
+  </div>
+  <p>© 2026 SATYA ELITE PG Management. All rights reserved.</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
+<script>
+AOS.init({duration:700,once:true,easing:'ease-out-cubic'});
+
+
+// Room filter / sort
+let activeFilter = 'all';
+function filterRooms(type, el) {
+  activeFilter = type;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  applyFiltersAndSort();
+}
+function sortRoomsList() { applyFiltersAndSort(); }
+function applyFiltersAndSort() {
+  const cards = Array.from(document.querySelectorAll('.listing-card'));
+  const sortVal = document.getElementById('sortRooms').value;
+  let visible = 0;
+  cards.forEach(c => {
+    const t = c.dataset.type || '';
+    const ac = c.dataset.ac === '1';
+    let show = activeFilter === 'all' ||
+               (activeFilter === 'ac' && ac) ||
+               t.startsWith(activeFilter);
+    c.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('room-count').textContent = visible;
+  if (sortVal !== 'default') {
+    const parent = document.getElementById('rooms-list');
+    const sorted = cards.filter(c => c.style.display !== 'none')
+      .sort((a, b) => sortVal === 'low'
+        ? +a.dataset.price - +b.dataset.price
+        : +b.dataset.price - +a.dataset.price);
+    sorted.forEach(c => parent.appendChild(c));
+  }
+}
+
+
+  // Navbar Scroll Effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+// Calculator Logic
+let currentSharing = 'Single';
+const rates = { 'Single': 12000, 'Double': 8500, 'Triple': 6500 };
+function setSharing(type, el) {
+  currentSharing = type;
+  document.querySelectorAll('.calc-toggle').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  updateCalc();
+}
+function updateCalc() {
+  let base = rates[currentSharing];
+  if (document.getElementById('acToggle').checked) base += 2500;
+  document.getElementById('totalRent').textContent = '₹' + base.toLocaleString();
+}
+
+// FAQ Logic
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    item.classList.toggle('open');
+  });
+});
+
+// Flash messages
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}{% for category, message in messages %}
+  Swal.fire({icon:'{{ "success" if category=="success" else "error" }}',title:'{{ message }}',toast:true,position:'top-end',showConfirmButton:false,timer:4000,timerProgressBar:true});
+  {% endfor %}{% endif %}
+{% endwith %}
+</script>
+</body>
+</html>

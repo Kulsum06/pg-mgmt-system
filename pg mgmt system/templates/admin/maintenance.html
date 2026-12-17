@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="header" data-aos="fade-down">
+  <div>
+    <h1>Maintenance Requests</h1>
+    <p style="color:var(--text-muted);font-size:.85rem;margin-top:.2rem;">
+      {{ requests|selectattr('status','ne','Resolved')|list|length }} open &nbsp;·&nbsp;
+      {{ requests|selectattr('status','eq','Resolved')|list|length }} resolved
+    </p>
+  </div>
+</div>
+
+<!-- Summary chips -->
+<div style="display:flex;gap:1rem;margin-bottom:1.5rem;" data-aos="fade-up">
+  <div style="padding:.5rem 1.2rem;border-radius:99px;background:rgba(239,68,68,.1);color:#ef4444;font-size:.82rem;font-weight:600;cursor:pointer;" onclick="filterMaint('all')" id="chip-all">
+    All ({{ requests|length }})
+  </div>
+  <div style="padding:.5rem 1.2rem;border-radius:99px;background:rgba(245,158,11,.1);color:#f59e0b;font-size:.82rem;font-weight:600;cursor:pointer;" onclick="filterMaint('open')" id="chip-open">
+    ⏳ Open
+  </div>
+  <div style="padding:.5rem 1.2rem;border-radius:99px;background:rgba(16,185,129,.1);color:#10b981;font-size:.82rem;font-weight:600;cursor:pointer;" onclick="filterMaint('resolved')" id="chip-resolved">
+    ✓ Resolved
+  </div>
+</div>
+
+<div class="table-container" data-aos="fade-up">
+  <div class="table-header"><h2>All Requests</h2></div>
+  <table id="maintTable">
+    <thead>
+      <tr><th>Tenant</th><th>Room</th><th>Issue</th><th>Reported</th><th>Priority</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for req in requests %}
+      <tr data-status="{{ req.status }}">
+        <td style="font-weight:500;color:var(--text-primary);font-size:.87rem;">{{ req.name or '—' }}</td>
+        <td><span class="badge badge-info">{{ req.room_number or '—' }}</span></td>
+        <td style="max-width:200px;font-size:.85rem;color:var(--text-secondary);">{{ req.issue }}</td>
+        <td style="font-size:.8rem;color:var(--text-muted);">{{ req.reported_on }}</td>
+        <td>
+          {% if req.priority=='High' %}<span class="badge badge-danger">🔴 High</span>
+          {% elif req.priority=='Medium' %}<span class="badge badge-warning">🟡 Medium</span>
+          {% else %}<span class="badge badge-success">🟢 Low</span>{% endif %}
+        </td>
+        <td>
+          {% if req.status=='Resolved' %}<span class="badge badge-success">✓ Resolved</span>
+          {% else %}<span class="badge badge-warning">⏳ Open</span>{% endif %}
+        </td>
+        <td>
+          <!-- ✨ FEATURE 3: Resolve Button -->
+          {% if req.status != 'Resolved' %}
+          <form method="POST" action="{{ url_for('admin_resolve_maintenance', maint_id=req.request_id) }}" style="display:inline;" onsubmit="return confirm('Mark this request as resolved?')">
+            <button class="btn btn-secondary" style="padding:.25rem .7rem;font-size:.76rem;color:#10b981;border-color:#10b981;">
+              <i class="fa-solid fa-check"></i> Resolve
+            </button>
+          </form>
+          {% else %}
+          <span style="font-size:.78rem;color:var(--text-muted);">—</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" style="text-align:center;padding:3rem;color:var(--text-muted);">
+        <i class="fa-solid fa-circle-check" style="font-size:2rem;color:#10b981;display:block;margin-bottom:.75rem;"></i>
+        All clear! No maintenance requests.
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+function filterMaint(type) {
+  document.querySelectorAll('#maintTable tbody tr[data-status]').forEach(row => {
+    const s = row.dataset.status;
+    if (type === 'all') row.style.display = '';
+    else if (type === 'open') row.style.display = (s !== 'Resolved') ? '' : 'none';
+    else if (type === 'resolved') row.style.display = (s === 'Resolved') ? '' : 'none';
+  });
+}
+</script>
+{% endblock %}

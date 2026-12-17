@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: 'Helvetica', sans-serif; line-height: 1.6; }
+h1 { text-align: center; color: #2c3e50; }
+h2 { color: #34495e; border-bottom: 1px solid #bdc3c7; padding-bottom: 5px; }
+h3 { color: #2980b9; }
+ul { margin-bottom: 15px; }
+li { margin-bottom: 5px; }
+</style>
+</head>
+<body>
+
+<h1>SATYA ELITE PG Management System</h1>
+<h2 style="text-align: center;">User Manual & Operations Guide</h2>
+
+<hr>
+
+<h2>1. Getting Started</h2>
+<p>The SATYA ELITE application is a standalone macOS Desktop app designed to seamlessly manage Paying Guest (PG) and Hostel accommodations.</p>
+<ul>
+    <li><strong>Launching the App:</strong> Simply double-click the <code>SATYA ELITE.app</code> icon on your Desktop. The application will boot up a native, secure window.</li>
+    <li><strong>First Screen:</strong> The application opens to the public landing page where prospective tenants can view available rooms and calculate estimated monthly rent.</li>
+    <li><strong>Accessing Portals:</strong> Click the <strong>Login</strong> button in the top navigation bar to access either the Administrative Dashboard or the Tenant Self-Service Portal.</li>
+</ul>
+
+<h2>2. Administrator Portal</h2>
+<p>The Admin Portal provides full control over the PG operations, financial tracking, and tenant lifecycles.</p>
+
+<h3>2.1 Admin Login</h3>
+<ul>
+    <li>On the Login page, ensure the <strong>Admin</strong> role is selected.</li>
+    <li><strong>Default Password:</strong> <code>admin123</code></li>
+</ul>
+
+<h3>2.2 Dashboard Overview</h3>
+<ul>
+    <li>The dashboard displays live statistics including Total Revenue, Vacant Rooms, Pending Payments, and Open Maintenance tickets.</li>
+    <li>Visual charts automatically update to reflect monthly revenue trends and room occupancy rates.</li>
+</ul>
+
+<h3>2.3 Tenant Management</h3>
+<ul>
+    <li><strong>Adding a Tenant:</strong> Navigate to the <em>Tenants</em> tab and click <em>Add New Tenant</em>. Fill in their details (Name, Phone, Aadhar). Upon assigning them a room, the system will automatically change the room's status to <em>Occupied</em> and generate an initial bill containing the monthly rent and security deposit.</li>
+    <li><strong>Vacating a Tenant:</strong> Click the <em>Vacate</em> button next to a tenant's name. This automatically frees up the room (setting it back to <em>Vacant</em>) and archives the tenant's profile.</li>
+</ul>
+
+<h3>2.4 Room Management</h3>
+<ul>
+    <li>Navigate to the <em>Rooms</em> tab to view the facility's current layout.</li>
+    <li>You can add new rooms, assign properties like AC/Non-AC, and set the baseline monthly rent. Rooms currently undergoing repairs can be marked as <em>Maintenance</em>.</li>
+</ul>
+
+<h3>2.5 Payment & Billing</h3>
+<ul>
+    <li><strong>Generating Monthly Rent:</strong> On the 1st of every month, navigate to the <em>Payments</em> tab, select the current month, and click <em>Generate Rent</em>. The system will instantly create pending payment records for every active tenant.</li>
+    <li><strong>Recording Manual Payments:</strong> When a tenant pays via Cash or standard bank transfer, admins can manually mark specific invoices as <em>Paid</em>.</li>
+</ul>
+
+<h2>3. Tenant Portal</h2>
+<p>The Tenant Portal allows active residents to manage their stay digitally.</p>
+
+<h3>3.1 Tenant Login</h3>
+<ul>
+    <li>On the Login page, switch the toggle to <strong>Tenant</strong>.</li>
+    <li>Tenants log in using their registered <strong>Phone Number</strong> and password (default is <code>pass123</code>).</li>
+</ul>
+
+<h3>3.2 Dashboard & Rent Payments</h3>
+<ul>
+    <li>Tenants can instantly view their total pending dues and recent payment history.</li>
+    <li>Clicking <strong>Pay Now</strong> automatically updates their invoice status to <em>Paid</em>.</li>
+    <li><strong>Receipts:</strong> Tenants can download an official itemized <strong>PDF Receipt</strong> for any paid invoice directly to their device.</li>
+</ul>
+
+<h3>3.3 Submitting Maintenance Requests</h3>
+<ul>
+    <li>Tenants experiencing issues (e.g., plumbing, electrical) can navigate to the <em>Maintenance</em> tab.</li>
+    <li>They can describe the issue and set a priority level (Low, Medium, High). Admins will instantly see this ticket on their dashboard.</li>
+</ul>
+
+<h2>4. Troubleshooting</h2>
+<ul>
+    <li><strong>Login Issues:</strong> Ensure you have the correct role toggled (Admin vs Tenant) before submitting credentials.</li>
+    <li><strong>Missing Data:</strong> Ensure that the <code>SATYA ELITE.db</code> database file is located securely in the project folder alongside the application.</li>
+</ul>
+
+</body>
+</html>

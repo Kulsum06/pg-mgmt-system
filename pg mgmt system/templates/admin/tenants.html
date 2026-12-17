@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header" data-aos="fade-down">
+    <div>
+        <h1>Tenant Management</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.2rem;">{{ tenants|length }} registered tenants</p>
+    </div>
+    <div style="display:flex;gap:1rem;">
+        <button class="btn btn-secondary" onclick="document.getElementById('quickBillModal').style.display='flex'">
+            <i class="fa-solid fa-file-invoice"></i> Multi-Bill
+        </button>
+        <a href="{{ url_for('admin_add_tenant') }}" class="btn btn-primary">
+            <i class="fa-solid fa-user-plus"></i> Add New Tenant
+        </a>
+    </div>
+</div>
+
+<!-- ── QUICK BILL MODAL ── -->
+<div id="quickBillModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div class="card" style="padding:2rem;max-width:400px;width:90%;border-radius:20px;animation:fadeIn .3s ease;">
+    <h2 style="font-size:1.2rem;font-weight:800;color:var(--text-primary);margin-bottom:.4rem;">
+      <i class="fa-solid fa-file-invoice-dollar" style="color:var(--primary);"></i> Generate Bill
+    </h2>
+    <p id="billTenantName" style="font-size:.9rem;color:var(--text-secondary);margin-bottom:1.5rem;font-weight:600;"></p>
+    
+    <form method="POST" action="{{ url_for('admin_add_payment') }}">
+      <input type="hidden" name="tenant_id" id="billTenantId">
+      <div class="form-group">
+        <label>Amount (₹)</label>
+        <input type="number" name="amount" id="billAmount" required placeholder="e.g. 5000">
+      </div>
+      <div class="form-group">
+        <label>Month</label>
+        <input type="month" name="month" required value="{{ now().strftime('%Y-%m') }}">
+      </div>
+      <div style="display:flex;gap:.75rem;margin-top:1.2rem;">
+        <button type="submit" class="btn btn-primary" style="flex:1;padding:.8rem;">Create & Go to Bills</button>
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('quickBillModal').style.display='none'" style="padding:.8rem 1.2rem;">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="table-container" data-aos="fade-up">
+    <div class="table-header">
+        <h2>All Tenants</h2>
+        <!-- Search -->
+        <div style="position:relative;">
+            <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:0.75rem; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:0.8rem;"></i>
+            <input type="text" id="searchInput" placeholder="Search tenants…" oninput="filterTable()" style="
+                padding:0.5rem 1rem 0.5rem 2.2rem;
+                border:1.5px solid var(--border);
+                border-radius:8px;
+                background:var(--bg-secondary);
+                color:var(--text-primary);
+                font-size:0.85rem;
+                font-family:inherit;
+                outline:none;
+                width:220px;
+                transition:border-color 0.2s;
+            " onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+    </div>
+    <table id="tenantTable">
+        <thead>
+            <tr>
+                <th>Tenant</th>
+                <th>Phone</th>
+                <th>Room</th>
+                <th>Move-In Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tenant in tenants %}
+            <tr>
+                <td>
+                    <div style="display:flex; align-items:center; gap:0.7rem;">
+                        <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, var(--primary), var(--primary-hover)); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">
+                            {{ tenant.name[0].upper() }}
+                        </div>
+                        <div>
+                            <div style="font-weight:600; color:var(--text-primary); font-size:0.88rem;">{{ tenant.name }}</div>
+                            <div style="font-size:0.75rem; color:var(--text-muted);">ID #{{ tenant.tenant_id }}</div>
+                        </div>
+                    </div>
+                </td>
+                <td style="color:var(--text-secondary);">{{ tenant.phone }}</td>
+                <td>
+                    {% if tenant.room_number %}
+                    <span class="badge badge-info">{{ tenant.room_number }}</span>
+                    {% else %}
+                    <span style="color:var(--text-muted);">—</span>
+                    {% endif %}
+                </td>
+                <td style="color:var(--text-secondary);">{{ tenant.move_in_date }}</td>
+                <td>
+                    {% if tenant.status == 'Active' %}
+                    <span class="badge badge-success">● Active</span>
+                    {% elif tenant.status == 'Left' %}
+                    <span class="badge badge-danger">● Left</span>
+                    {% else %}
+                    <span class="badge badge-warning">{{ tenant.status }}</span>
+                    {% endif %}
+                </td>
+                <td style="display:flex;gap:.5rem;align-items:center;">
+                    <button onclick="openQuickBill('{{ tenant.tenant_id }}', '{{ tenant.name }}')" class="btn btn-secondary" style="padding:0.3rem 0.75rem; font-size:0.78rem; background:var(--primary-light); color:var(--primary); border:none;">
+                        <i class="fa-solid fa-file-invoice"></i> Bill
+                    </button>
+                    <a href="{{ url_for('admin_edit_tenant', tenant_id=tenant.tenant_id) }}" class="btn btn-secondary" style="padding:0.3rem 0.75rem; font-size:0.78rem;">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </a>
+                    {% if tenant.status == 'Active' %}
+                    <form method="POST" action="{{ url_for('admin_vacate_tenant', tenant_id=tenant.tenant_id) }}" style="display:inline;" onsubmit="return confirm('Vacate {{ tenant.name }}? This will free their room.')">
+                        <button class="btn btn-danger" style="padding:0.3rem 0.75rem; font-size:0.78rem;">
+                            <i class="fa-solid fa-door-open"></i> Vacate
+                        </button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="text-align:center; padding:3rem; color:var(--text-muted);">
+                    <i class="fa-solid fa-users-slash" style="font-size:2rem; display:block; margin-bottom:0.75rem; opacity:0.3;"></i>
+                    No tenants found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function filterTable() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('#tenantTable tbody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+}
+
+function openQuickBill(id, name) {
+    document.getElementById('billTenantId').value = id;
+    document.getElementById('billTenantName').textContent = "Generating bill for " + name;
+    document.getElementById('quickBillModal').style.display = 'flex';
+}
+</script>
+{% endblock %}

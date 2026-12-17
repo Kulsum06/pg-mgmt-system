@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>Booking Inquiries</h1>
+</div>
+
+<div class="table-container" data-aos="fade-up">
+    <div class="table-header">
+        <h2>Recent Inquiries</h2>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Preference</th>
+                <th>Message</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inquiry in inquiries %}
+            <tr>
+                <td>{{ inquiry.created_at }}</td>
+                <td>{{ inquiry.name }}</td>
+                <td>{{ inquiry.phone }}</td>
+                <td>
+                    <span class="badge" style="background-color: var(--primary-color); color: white;">{{ inquiry.pg_preference }}</span>
+                </td>
+                <td style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ inquiry.message }}">{{ inquiry.message or 'N/A' }}</td>
+                <td>
+                    {% if inquiry.status == 'Pending' %}
+                        <span class="badge badge-warning">Pending</span>
+                    {% else %}
+                        <span class="badge badge-success">{{ inquiry.status }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted);">No inquiries found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

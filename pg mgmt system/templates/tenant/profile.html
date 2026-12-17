@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>My Profile</h1>
+</div>
+
+<div class="card" data-aos="fade-up" style="max-width: 600px; margin: 0 auto; padding: 2rem;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="position: relative; display: inline-block; margin-bottom: 1rem;">
+            <img src="{{ url_for('static', filename='uploads/profiles/' + (tenant.profile_photo or 'default_profile.png')) }}" 
+                 style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+            
+            <form id="photo-form" method="POST" action="{{ url_for('update_profile_photo') }}" enctype="multipart/form-data" style="position: absolute; bottom: 0; right: 0;">
+                <label for="photo-input" style="background: var(--primary-color); color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.3); transition: transform 0.2s;">
+                    <i class="fa-solid fa-camera"></i>
+                </label>
+                <input id="photo-input" type="file" name="profile_photo" accept="image/*" style="display: none;" onchange="document.getElementById('photo-form').submit()">
+            </form>
+        </div>
+        <h2 style="margin: 0;">{{ tenant.name }}</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Tenant - Room {{ tenant.room_number or 'Unassigned' }}</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <div>
+            <label style="color: var(--text-muted); font-size: 0.9rem;">Phone</label>
+            <div style="font-weight: 500;">{{ tenant.phone }}</div>
+        </div>
+        <div>
+            <label style="color: var(--text-muted); font-size: 0.9rem;">Email</label>
+            <div style="font-weight: 500;">{{ tenant.email or 'N/A' }}</div>
+        </div>
+        <div>
+            <label style="color: var(--text-muted); font-size: 0.9rem;">Aadhar Number</label>
+            <div style="font-weight: 500;">{{ tenant.aadhar or 'N/A' }}</div>
+        </div>
+        <div>
+            <label style="color: var(--text-muted); font-size: 0.9rem;">Emergency Contact</label>
+            <div style="font-weight: 500;">{{ tenant.emergency_contact or 'N/A' }}</div>
+        </div>
+        <div>
+            <label style="color: var(--text-muted); font-size: 0.9rem;">Move-in Date</label>
+            <div style="font-weight: 500;">{{ tenant.move_in_date }}</div>
+        </div>
+        <div>
+            <label style="color: var(--text-muted); font-size: 0.9rem;">Security Deposit</label>
+            <div style="font-weight: 500;">₹{{ tenant.security_deposit }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Change Password -->
+<div class="card" data-aos="fade-up" style="max-width: 600px; margin: 2rem auto; padding: 2rem;">
+    <h2 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-lock" style="color: var(--primary-color);"></i> Change Password
+    </h2>
+    <form method="POST" action="{{ url_for('tenant_change_password') }}" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <div>
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Current Password</label>
+            <input type="password" name="current_password" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-family: inherit;" placeholder="Enter current password">
+        </div>
+        <div>
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">New Password</label>
+            <input type="password" name="new_password" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-family: inherit;" placeholder="Enter new password">
+        </div>
+        <div>
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Confirm New Password</label>
+            <input type="password" name="confirm_password" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-family: inherit;" placeholder="Re-enter new password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fa-solid fa-floppy-disk"></i> Update Password
+        </button>
+    </form>
+</div>
+{% endblock %}
+

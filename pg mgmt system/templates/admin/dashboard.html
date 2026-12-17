@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ── TOP BAR ── -->
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;" data-aos="fade-down">
+  <div>
+    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.7rem;font-weight:800;color:var(--text-primary);letter-spacing:-0.5px;">
+      Admin Dashboard
+    </h1>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.2rem;">
+      <i class="fa-solid fa-circle" style="color:#10b981;font-size:0.5rem;vertical-align:middle;"></i>
+      &nbsp;Live overview &nbsp;·&nbsp; {{ now().strftime('%d %b %Y, %I:%M %p') if now else '' }}
+    </p>
+  </div>
+  <div style="display:flex;gap:0.75rem;align-items:center;">
+    <a href="{{ url_for('admin_add_tenant') }}" class="btn btn-secondary" style="font-size:0.82rem;">
+      <i class="fa-solid fa-plus"></i> Add Tenant
+    </a>
+    <a href="{{ url_for('admin_add_room') }}" class="btn btn-primary" style="font-size:0.82rem;">
+      <i class="fa-solid fa-plus"></i> Add Room
+    </a>
+    <div class="avatar" style="width:42px;height:42px;font-size:1rem;">A</div>
+  </div>
+</div>
+
+<!-- ── 7 STAT CARDS ── -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-bottom:1.5rem;">
+
+  <div class="card" data-aos="fade-up" data-aos-delay="0" style="padding:1.4rem;border-top:3px solid #6366f1;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);">Total Rooms</div>
+        <div style="font-size:2rem;font-weight:800;color:var(--text-primary);margin-top:.3rem;">{{ stats.total_rooms }}</div>
+      </div>
+      <div style="width:42px;height:42px;border-radius:10px;background:rgba(99,102,241,.12);color:#6366f1;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
+        <i class="fa-solid fa-door-open"></i>
+      </div>
+    </div>
+    <div style="margin-top:.8rem;font-size:.78rem;color:var(--text-muted);">
+      <span style="color:#10b981;font-weight:600;">{{ stats.vacant_rooms }} vacant</span> · {{ stats.total_rooms - stats.vacant_rooms }} occupied
+    </div>
+  </div>
+
+  <div class="card" data-aos="fade-up" data-aos-delay="60" style="padding:1.4rem;border-top:3px solid #10b981;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);">Active Tenants</div>
+        <div style="font-size:2rem;font-weight:800;color:var(--text-primary);margin-top:.3rem;">{{ stats.total_tenants }}</div>
+      </div>
+      <div style="width:42px;height:42px;border-radius:10px;background:rgba(16,185,129,.12);color:#10b981;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
+        <i class="fa-solid fa-users"></i>
+      </div>
+    </div>
+    <div style="margin-top:.8rem;font-size:.78rem;color:var(--text-muted);">Currently residing</div>
+  </div>
+
+  <div class="card" data-aos="fade-up" data-aos-delay="120" style="padding:1.4rem;border-top:3px solid #f59e0b;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);">Pending Payments</div>
+        <div style="font-size:2rem;font-weight:800;color:#f59e0b;margin-top:.3rem;">{{ stats.pending_payments }}</div>
+      </div>
+      <div style="width:42px;height:42px;border-radius:10px;background:rgba(245,158,11,.12);color:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
+        <i class="fa-solid fa-clock"></i>
+      </div>
+    </div>
+    <div style="margin-top:.8rem;font-size:.78rem;color:var(--text-muted);">Awaiting collection</div>
+  </div>
+
+  <div class="card" data-aos="fade-up" data-aos-delay="180" style="padding:1.4rem;border-top:3px solid #10b981;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);">Total Revenue</div>
+        <div style="font-size:1.6rem;font-weight:800;color:#10b981;margin-top:.3rem;">₹{{ "%.0f"|format(stats.total_revenue) }}</div>
+      </div>
+      <div style="width:42px;height:42px;border-radius:10px;background:rgba(16,185,129,.12);color:#10b981;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+      </div>
+    </div>
+    <div style="margin-top:.8rem;font-size:.78rem;color:var(--text-muted);">All-time collected</div>
+  </div>
+
+</div>
+
+<!-- Second row of stats -->
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-bottom:1.5rem;">
+  <div class="card" data-aos="fade-up" data-aos-delay="0" style="padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;">
+    <div style="width:46px;height:46px;border-radius:10px;background:rgba(239,68,68,.1);color:#ef4444;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">
+      <i class="fa-solid fa-wrench"></i>
+    </div>
+    <div>
+      <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);">Open Maintenance</div>
+      <div style="font-size:1.6rem;font-weight:800;color:#ef4444;">{{ stats.open_maintenance }}</div>
+    </div>
+    <a href="{{ url_for('admin_maintenance') }}" style="margin-left:auto;font-size:.78rem;color:var(--primary);text-decoration:none;white-space:nowrap;">View →</a>
+  </div>
+  <div class="card" data-aos="fade-up" data-aos-delay="60" style="padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;">
+    <div style="width:46px;height:46px;border-radius:10px;background:rgba(99,102,241,.12);color:#6366f1;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">
+      <i class="fa-solid fa-envelope"></i>
+    </div>
+    <div>
+      <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);">New Inquiries</div>
+      <div style="font-size:1.6rem;font-weight:800;color:var(--primary);">{{ stats.new_inquiries }}</div>
+    </div>
+    <a href="{{ url_for('admin_inquiries') }}" style="margin-left:auto;font-size:.78rem;color:var(--primary);text-decoration:none;white-space:nowrap;">View →</a>
+  </div>
+  <div class="card" data-aos="fade-up" data-aos-delay="120" style="padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem;">
+    <div style="width:46px;height:46px;border-radius:10px;background:rgba(16,185,129,.12);color:#10b981;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">
+      <i class="fa-solid fa-percent"></i>
+    </div>
+    <div>
+      <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);">Occupancy Rate</div>
+      <div style="font-size:1.6rem;font-weight:800;color:#10b981;">
+        {% if stats.total_rooms > 0 %}{{ "%.0f"|format((stats.total_rooms - stats.vacant_rooms) / stats.total_rooms * 100) }}%{% else %}—{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CHARTS + MAINTENANCE ROW ── -->
+<div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1.1rem;margin-bottom:1.5rem;">
+
+  <!-- Occupancy Doughnut -->
+  <div class="card" data-aos="fade-right" style="padding:1.5rem;">
+    <div style="font-weight:700;font-size:0.9rem;color:var(--text-primary);margin-bottom:1.2rem;">
+      <i class="fa-solid fa-chart-pie" style="color:var(--primary);margin-right:.4rem;"></i> Room Occupancy
+    </div>
+    <div style="position:relative;height:200px;display:flex;justify-content:center;">
+      <canvas id="occupancyChart"></canvas>
+    </div>
+    <!-- Occupancy legend -->
+    <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:1rem;">
+      <div style="display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--text-secondary);">
+        <div style="width:10px;height:10px;border-radius:50%;background:#6366f1;"></div> Occupied
+      </div>
+      <div style="display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--text-secondary);">
+        <div style="width:10px;height:10px;border-radius:50%;background:#10b981;"></div> Vacant
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Status Bar -->
+  <div class="card" data-aos="fade-up" style="padding:1.5rem;">
+    <div style="font-weight:700;font-size:0.9rem;color:var(--text-primary);margin-bottom:1.2rem;">
+      <i class="fa-solid fa-chart-bar" style="color:var(--primary);margin-right:.4rem;"></i> Payment Status
+    </div>
+    <div style="position:relative;height:200px;">
+      <canvas id="paymentsChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Room Type Breakdown -->
+  <div class="card" data-aos="fade-left" style="padding:1.5rem;">
+    <div style="font-weight:700;font-size:0.9rem;color:var(--text-primary);margin-bottom:1.2rem;">
+      <i class="fa-solid fa-bed" style="color:var(--primary);margin-right:.4rem;"></i> Room Types
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem;">
+      {% set colors = ['#6366f1','#10b981','#f59e0b','#ef4444'] %}
+      {% for rt in room_types %}
+      {% set pct = (rt.cnt / stats.total_rooms * 100)|int if stats.total_rooms > 0 else 0 %}
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem;">
+          <span style="color:var(--text-secondary);font-weight:500;">{{ rt.room_type }}</span>
+          <span style="color:var(--text-primary);font-weight:700;">{{ rt.cnt }} rooms</span>
+        </div>
+        <div style="height:7px;background:var(--bg-secondary);border-radius:99px;overflow:hidden;">
+          <div style="height:100%;width:{{ pct }}%;background:{{ colors[loop.index0 % 4] }};border-radius:99px;transition:width .8s ease;"></div>
+        </div>
+      </div>
+      {% else %}
+      <div style="color:var(--text-muted);font-size:.85rem;text-align:center;padding:2rem 0;">No room data.</div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+<!-- ── MONTHLY REVENUE CHART ── -->
+<div class="card" style="padding:1.5rem;margin-bottom:1.1rem;" data-aos="fade-up">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
+    <div style="font-weight:700;font-size:.95rem;color:var(--text-primary);">
+      <i class="fa-solid fa-chart-line" style="color:var(--primary);margin-right:.4rem;"></i>
+      Monthly Revenue <span style="font-size:.75rem;color:var(--text-muted);font-weight:400;">(last 6 months)</span>
+    </div>
+    <div style="font-size:.82rem;color:var(--text-muted);">
+      Total: <strong style="color:#10b981;">₹{{ "%.0f"|format(stats.total_revenue) }}</strong>
+    </div>
+  </div>
+  <div style="position:relative;height:180px;">
+    <canvas id="revenueChart"></canvas>
+  </div>
+</div>
+
+<!-- ── PAYMENTS TABLE + SIDE PANELS ── -->
+<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:1.1rem;">
+
+  <!-- Recent Payments -->
+  <div class="table-container" data-aos="fade-right">
+    <div class="table-header">
+      <h2><i class="fa-solid fa-receipt" style="color:var(--primary);margin-right:.4rem;"></i>Recent Payments</h2>
+      <a href="{{ url_for('admin_payments') }}" class="btn btn-secondary" style="font-size:.78rem;padding:.35rem .9rem;">View All →</a>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Tenant</th><th>Room</th><th>Amount</th><th>Month</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for p in recent_payments %}
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:.6rem;">
+              <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                {{ p.name[0].upper() }}
+              </div>
+              <span style="font-weight:500;color:var(--text-primary);font-size:.85rem;">{{ p.name }}</span>
+            </div>
+          </td>
+          <td><span class="badge badge-info">{{ p.room_number }}</span></td>
+          <td style="font-weight:700;color:var(--text-primary);">₹{{ "%.0f"|format(p.amount) }}</td>
+          <td style="font-size:.82rem;color:var(--text-muted);">{{ p.month }}</td>
+          <td>
+            {% if p.status=='Paid' %}<span class="badge badge-success">✓ Paid</span>
+            {% else %}<span class="badge badge-warning">⏳ Pending</span>{% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:2rem;">No payments yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Right column: Maintenance + New Tenants -->
+  <div style="display:flex;flex-direction:column;gap:1.1rem;">
+
+    <!-- Open Maintenance -->
+    <div class="card" data-aos="fade-left" style="padding:1.4rem;">
+      <div style="font-weight:700;font-size:.9rem;color:var(--text-primary);margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;">
+        <span><i class="fa-solid fa-wrench" style="color:#ef4444;margin-right:.4rem;"></i>Open Maintenance</span>
+        <a href="{{ url_for('admin_maintenance') }}" style="font-size:.75rem;color:var(--primary);text-decoration:none;">See all</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.7rem;">
+        {% for m in maintenance %}
+        <div style="display:flex;align-items:flex-start;gap:.75rem;padding:.7rem;background:var(--bg-secondary);border-radius:var(--radius-sm);">
+          <div style="width:8px;height:8px;border-radius:50%;margin-top:.35rem;flex-shrink:0;
+            background:{% if m.priority=='High' %}#ef4444{% elif m.priority=='Medium' %}#f59e0b{% else %}#10b981{% endif %};">
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:.83rem;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ m.issue }}</div>
+            <div style="font-size:.74rem;color:var(--text-muted);">{{ m.name }} · Room {{ m.room_number }}</div>
+          </div>
+          <span style="font-size:.7rem;font-weight:600;padding:.15rem .5rem;border-radius:99px;flex-shrink:0;
+            background:{% if m.priority=='High' %}rgba(239,68,68,.12){% elif m.priority=='Medium' %}rgba(245,158,11,.12){% else %}rgba(16,185,129,.12){% endif %};
+            color:{% if m.priority=='High' %}#ef4444{% elif m.priority=='Medium' %}#f59e0b{% else %}#10b981{% endif %};">
+            {{ m.priority }}
+          </span>
+        </div>
+        {% else %}
+        <div style="text-align:center;padding:1.5rem;color:var(--text-muted);font-size:.85rem;">
+          <i class="fa-solid fa-circle-check" style="color:#10b981;font-size:1.5rem;display:block;margin-bottom:.5rem;"></i>
+          All clear! No open requests.
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Recent Tenants -->
+    <div class="card" data-aos="fade-left" data-aos-delay="80" style="padding:1.4rem;">
+      <div style="font-weight:700;font-size:.9rem;color:var(--text-primary);margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;">
+        <span><i class="fa-solid fa-user-plus" style="color:#10b981;margin-right:.4rem;"></i>Recent Tenants</span>
+        <a href="{{ url_for('admin_tenants') }}" style="font-size:.75rem;color:var(--primary);text-decoration:none;">See all</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.65rem;">
+        {% for t in recent_tenants %}
+        <div style="display:flex;align-items:center;gap:.75rem;">
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#10b981);color:#fff;font-weight:700;font-size:.88rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            {{ t.name[0].upper() }}
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:.85rem;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ t.name }}</div>
+            <div style="font-size:.74rem;color:var(--text-muted);">Room {{ t.room_number or '—' }} · {{ t.move_in_date }}</div>
+          </div>
+          <a href="{{ url_for('admin_edit_tenant', tenant_id=t.tenant_id) }}" style="font-size:.72rem;color:var(--primary);text-decoration:none;flex-shrink:0;">Edit</a>
+        </div>
+        {% else %}
+        <div style="text-align:center;color:var(--text-muted);font-size:.85rem;padding:1rem 0;">No tenants yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── QUICK ACTIONS ── -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem;" data-aos="fade-up">
+  {% for label, icon, url, color in [
+    ('Add Tenant', 'fa-user-plus', url_for('admin_add_tenant'), '#6366f1'),
+    ('Add Room', 'fa-door-open', url_for('admin_add_room'), '#10b981'),
+    ('View Payments', 'fa-receipt', url_for('admin_payments'), '#f59e0b'),
+    ('View Inquiries', 'fa-envelope', url_for('admin_inquiries'), '#818cf8'),
+  ] %}
+  <a href="{{ url }}" style="text-decoration:none;">
+    <div class="card" style="padding:1.2rem;text-align:center;border-top:3px solid {{ color }};cursor:pointer;transition:transform .2s;"
+         onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+      <div style="width:44px;height:44px;border-radius:10px;background:{{ color }}1a;color:{{ color }};display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto .75rem;">
+        <i class="fa-solid {{ icon }}"></i>
+      </div>
+      <div style="font-size:.85rem;font-weight:600;color:var(--text-primary);">{{ label }}</div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+<!-- ── CHARTS SCRIPT ── -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Chart.defaults.font.family = 'Inter, sans-serif';
+
+  // Doughnut
+  new Chart(document.getElementById('occupancyChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Occupied','Vacant'],
+      datasets: [{
+        data: [{{ stats.total_rooms - stats.vacant_rooms }}, {{ stats.vacant_rooms }}],
+        backgroundColor: ['#6366f1','#10b981'],
+        borderWidth: 0, hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '72%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.parsed} rooms` } }
+      }
+    }
+  });
+
+  // Bar
+  new Chart(document.getElementById('paymentsChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Paid','Pending'],
+      datasets: [{
+        data: [{{ stats.total_tenants - stats.pending_payments }}, {{ stats.pending_payments }}],
+        backgroundColor: ['rgba(16,185,129,.8)','rgba(245,158,11,.8)'],
+        borderRadius: 8, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(0,0,0,0.05)' } }
+      }
+    }
+  });
+
+  // Line – Monthly Revenue (last 6 months)
+  new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+      labels: [{% for m in monthly_revenue %}"{{ m.ml }}"{% if not loop.last %},{% endif %}{% endfor %}],
+      datasets: [{
+        label: 'Revenue (₹)',
+        data: [{% for m in monthly_revenue %}{{ m.total or 0 }}{% if not loop.last %},{% endif %}{% endfor %}],
+        borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.08)',
+        borderWidth: 2.5, pointBackgroundColor: '#6366f1',
+        pointRadius: 5, pointHoverRadius: 7, fill: true, tension: 0.4
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' },
+             ticks: { callback: v => '₹' + v.toLocaleString() } }
+      }
+    }
+  });
+});
+</script>
+{% endblock %}

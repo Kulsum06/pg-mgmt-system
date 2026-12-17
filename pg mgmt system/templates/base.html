@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATYA ELITE | PG Management</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.min.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body data-theme="light">
+
+{% if session.get('role') %}
+<!-- ══ MOBILE NAVBAR ══ -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<header class="mobile-header">
+    <a href="#" class="mobile-logo"><i class="fa-solid fa-house-chimney"></i> SATYA ELITE</a>
+    <button class="menu-toggle-btn" id="menuToggleBtn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+</header>
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <i class="fa-solid fa-house-chimney"></i> SATYA ELITE
+    </div>
+
+    <ul class="nav-menu">
+        {% if session.get('role') == 'admin' %}
+        <li><a href="{{ url_for('admin_dashboard') }}"  class="nav-item {% if request.path == url_for('admin_dashboard') %}active{% endif %}">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="{{ url_for('admin_tenants') }}"   class="nav-item {% if request.path == url_for('admin_tenants') %}active{% endif %}">
+            <i class="fa-solid fa-users"></i> Tenants</a></li>
+        <li><a href="{{ url_for('admin_rooms') }}"     class="nav-item {% if request.path == url_for('admin_rooms') %}active{% endif %}">
+            <i class="fa-solid fa-door-open"></i> Rooms</a></li>
+        <li><a href="{{ url_for('admin_payments') }}"  class="nav-item {% if request.path == url_for('admin_payments') %}active{% endif %}">
+            <i class="fa-solid fa-file-invoice-dollar"></i> Payments</a></li>
+        <li><a href="{{ url_for('admin_maintenance') }}" class="nav-item {% if request.path == url_for('admin_maintenance') %}active{% endif %}">
+            <i class="fa-solid fa-wrench"></i> Maintenance</a></li>
+        <li><a href="{{ url_for('admin_inquiries') }}" class="nav-item {% if request.path == url_for('admin_inquiries') %}active{% endif %}">
+            <i class="fa-solid fa-envelope"></i> Inquiries</a></li>
+
+        {% elif session.get('role') == 'tenant' %}
+        <li><a href="{{ url_for('tenant_dashboard') }}"  class="nav-item {% if request.path == url_for('tenant_dashboard') %}active{% endif %}">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="{{ url_for('tenant_profile') }}"   class="nav-item {% if request.path == url_for('tenant_profile') %}active{% endif %}">
+            <i class="fa-solid fa-user"></i> My Profile</a></li>
+        <li><a href="{{ url_for('tenant_payments') }}"  class="nav-item {% if request.path == url_for('tenant_payments') %}active{% endif %}">
+            <i class="fa-solid fa-receipt"></i> My Payments</a></li>
+        <li><a href="{{ url_for('tenant_maintenance') }}" class="nav-item {% if request.path == url_for('tenant_maintenance') %}active{% endif %}">
+            <i class="fa-solid fa-wrench"></i> Maintenance</a></li>
+        <li><a href="{{ url_for('tenant_notices') }}"   class="nav-item {% if request.path == url_for('tenant_notices') %}active{% endif %}">
+            <i class="fa-solid fa-bell"></i> Notices</a></li>
+        <li><a href="{{ url_for('tenant_feedback') }}"  class="nav-item {% if request.path == url_for('tenant_feedback') %}active{% endif %}">
+            <i class="fa-solid fa-star"></i> Feedback</a></li>
+        {% endif %}
+
+        <!-- Spacer -->
+        <li style="flex:1;"></li>
+
+        <li>
+            <div class="theme-toggle" id="themeToggle">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+                <span id="themeText">Dark Mode</span>
+            </div>
+        </li>
+        <li>
+            <a href="{{ url_for('logout') }}" class="nav-item logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </li>
+    </ul>
+</aside>
+{% endif %}
+
+<!-- ══ MAIN CONTENT ══ -->
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ══ SCRIPTS ══ -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
+
+<script>
+    // ── Theme (Run ASAP) ──
+    (function() {
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.setAttribute('data-theme', savedTheme);
+        
+        function updateUI(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (!icon || !text) return;
+            if (theme === 'dark') {
+                icon.className = 'fa-solid fa-sun';
+                text.textContent = 'Light Mode';
+            } else {
+                icon.className = 'fa-solid fa-moon';
+                text.textContent = 'Dark Mode';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI(savedTheme);
+            const toggle = document.getElementById('themeToggle');
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    const html = document.documentElement;
+                    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                    html.setAttribute('data-theme', next);
+                    localStorage.setItem('theme', next);
+                    updateUI(next);
+                });
+            // Mobile Sidebar Toggle
+            const menuBtn = document.getElementById('menuToggleBtn');
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (menuBtn && sidebar && overlay) {
+                menuBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('open');
+                    overlay.classList.toggle('open');
+                });
+                overlay.addEventListener('click', () => {
+                    sidebar.classList.remove('open');
+                    overlay.classList.remove('open');
+                });
+            }
+        });
+    })();
+</script>
+
+<script>
+    // ── Animations & Flash ──
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof AOS !== 'undefined') {
+            AOS.init({ duration: 600, once: true, easing: 'ease-out-cubic' });
+        }
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        icon: {{ ("error" if category in ["error","danger"] else "success" if category == "success" else "info") | tojson }},
+                        html: {{ message|tojson }},
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 4000,
+                        timerProgressBar: true
+                    });
+                } else {
+                    console.error("Flash: " + {{ message|tojson }});
+                }
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    });
+</script>
+</body>
+</html>

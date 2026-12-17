@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1><i class="fa-solid fa-bell" style="color: var(--primary-color);"></i> Notice Board</h1>
+</div>
+
+<div style="max-width: 800px; margin: 0 auto; padding: 0 1rem;" data-aos="fade-up">
+    {% if notices %}
+        {% for notice in notices %}
+        <div style="
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid
+            {% if notice.category == 'Urgent' %}#ef4444
+            {% elif notice.category == 'Event' %}#10b981
+            {% else %}var(--primary-color){% endif %};
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease;
+        " onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;">
+                <div style="display: flex; align-items: center; gap: 0.8rem;">
+                    <span style="font-size: 1.5rem;">
+                        {% if notice.category == 'Urgent' %}🚨
+                        {% elif notice.category == 'Event' %}🎉
+                        {% else %}📢{% endif %}
+                    </span>
+                    <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-primary);">{{ notice.title }}</h3>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="
+                        font-size: 0.75rem;
+                        font-weight: 600;
+                        padding: 0.2rem 0.7rem;
+                        border-radius: 20px;
+                        background: {% if notice.category == 'Urgent' %}rgba(239,68,68,0.1){% elif notice.category == 'Event' %}rgba(16,185,129,0.1){% else %}rgba(79,70,229,0.1){% endif %};
+                        color: {% if notice.category == 'Urgent' %}#ef4444{% elif notice.category == 'Event' %}#10b981{% else %}var(--primary-color){% endif %};
+                    ">{{ notice.category or 'General' }}</span>
+                    <span style="font-size: 0.82rem; color: var(--text-muted);">{{ notice.created_on }}</span>
+                </div>
+            </div>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">{{ notice.message }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 4rem; color: var(--text-muted);">
+            <i class="fa-solid fa-bell-slash" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+            <p style="font-size: 1.2rem;">No notices at the moment. Check back later!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

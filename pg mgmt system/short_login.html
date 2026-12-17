@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<body>
+<p><strong>Login Page Code Snippet (templates/login.html)</strong></p>
+<pre style="font-family: 'Courier New', Courier, monospace; background-color: #f5f5f5; padding: 15px; border: 1px solid #ccc; font-size: 10pt; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word;">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;title&gt;SATYA ELITE | Sign In&lt;/title&gt;
+    &lt;!-- [CSS styling and library links omitted for brevity] --&gt;
+&lt;/head&gt;
+&lt;body class="login-page"&gt;
+
+    &lt;div class="login-wrap"&gt;
+        &lt;div class="login-logo"&gt;
+            &lt;h1&gt;SATYA ELITE&lt;/h1&gt;
+            &lt;p&gt;PG Management System&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Role Toggle Tabs --&gt;
+        &lt;div class="role-tabs"&gt;
+            &lt;div class="role-tab active" id="tab-admin" onclick="switchRole('admin')"&gt;Admin&lt;/div&gt;
+            &lt;div class="role-tab" id="tab-tenant" onclick="switchRole('tenant')"&gt;Tenant&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Login Form --&gt;
+        &lt;form method="POST" action="{{ url_for('login') }}"&gt;
+            &lt;!-- Hidden field dynamically updated via JS --&gt;
+            &lt;input type="hidden" name="user_type" id="user_type_input" value="admin"&gt;
+
+            &lt;!-- Phone Number (Visible only for tenants) --&gt;
+            &lt;div class="lf-group" id="phone_group" style="display:none;"&gt;
+                &lt;label&gt;Phone Number&lt;/label&gt;
+                &lt;input type="text" name="phone" id="phone" placeholder="+91 9876543210"&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Password Field --&gt;
+            &lt;div class="lf-group"&gt;
+                &lt;label&gt;Password&lt;/label&gt;
+                &lt;input type="password" name="password" id="password" required&gt;
+            &lt;/div&gt;
+
+            &lt;button type="submit" class="btn-login"&gt;Sign In&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        // Function to toggle between Admin and Tenant login forms
+        function switchRole(role) {
+            document.getElementById('user_type_input').value = role;
+            document.getElementById('tab-admin').classList.toggle('active', role === 'admin');
+            document.getElementById('tab-tenant').classList.toggle('active', role === 'tenant');
+            
+            const phoneGroup = document.getElementById('phone_group');
+            const phoneInput = document.getElementById('phone');
+            
+            if (role === 'tenant') {
+                phoneGroup.style.display = 'block'; 
+                phoneInput.required = true;
+            } else {
+                phoneGroup.style.display = 'none'; 
+                phoneInput.required = false;
+            }
+        }
+
+        // Jinja logic to dynamically trigger SweetAlert popups for Python flash messages
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                Swal.fire({
+                    icon: '{{ "error" if category in ["error","danger"] else "success" }}',
+                    title: '{{ message }}',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3500
+                });
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>Maintenance Requests</h1>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+    <!-- Form to submit new request -->
+    <div class="card" data-aos="fade-right">
+        <h2>Report an Issue</h2>
+        <form method="POST" action="{{ url_for('tenant_maintenance') }}" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+                <label for="issue" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Describe the Issue</label>
+                <textarea id="issue" name="issue" rows="4" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-family: inherit; resize: vertical;"></textarea>
+            </div>
+            <div>
+                <label for="priority" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Priority</label>
+                <select id="priority" name="priority" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-family: inherit;">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Submit Request</button>
+        </form>
+    </div>
+
+    <!-- List of past requests -->
+    <div class="table-container" data-aos="fade-left" style="margin: 0;">
+        <div class="table-header">
+            <h2>Your Requests</h2>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Reported On</th>
+                    <th>Issue</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td>{{ req.reported_on }}</td>
+                    <td>{{ req.issue }}</td>
+                    <td>
+                        <span class="badge" style="background-color: {% if req.priority == 'High' %}var(--danger-color){% elif req.priority == 'Medium' %}var(--warning-color){% else %}var(--primary-color){% endif %}; color: white;">
+                            {{ req.priority }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if req.status == 'Resolved' %}
+                            <span class="badge badge-success">Resolved</span>
+                        {% elif req.status == 'In-Progress' %}
+                            <span class="badge badge-warning">In-Progress</span>
+                        {% else %}
+                            <span class="badge badge-danger">{{ req.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center; color: var(--text-muted);">No maintenance requests found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

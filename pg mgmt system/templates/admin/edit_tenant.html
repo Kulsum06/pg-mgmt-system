@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header" data-aos="fade-down">
+    <div>
+        <h1>Edit Tenant</h1>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.2rem;">
+            Editing: <strong style="color:var(--primary);">{{ tenant.name }}</strong> &nbsp;·&nbsp; ID #{{ tenant.tenant_id }}
+        </p>
+    </div>
+    <a href="{{ url_for('admin_tenants') }}" class="btn btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Back to Tenants
+    </a>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 320px; gap:1.5rem; align-items:start;" data-aos="fade-up">
+
+    <!-- ── Main Edit Form ── -->
+    <div class="card" style="padding:2rem;">
+        <form method="POST" action="{{ url_for('admin_edit_tenant', tenant_id=tenant.tenant_id) }}">
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-user" style="color:var(--primary); margin-right:0.4rem;"></i>Full Name</label>
+                    <input type="text" name="name" value="{{ tenant.name }}" required>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-phone" style="color:var(--primary); margin-right:0.4rem;"></i>Phone Number</label>
+                    <input type="text" name="phone" value="{{ tenant.phone }}" required>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-envelope" style="color:var(--primary); margin-right:0.4rem;"></i>Email</label>
+                    <input type="email" name="email" value="{{ tenant.email or '' }}" placeholder="tenant@email.com">
+                </div>
+
+                <!-- Aadhar -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-id-card" style="color:var(--primary); margin-right:0.4rem;"></i>Aadhar Number</label>
+                    <input type="text" name="aadhar" value="{{ tenant.aadhar or '' }}" placeholder="XXXX XXXX XXXX">
+                </div>
+
+                <!-- Emergency Contact -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-phone-volume" style="color:var(--warning); margin-right:0.4rem;"></i>Emergency Contact</label>
+                    <input type="text" name="emergency_contact" value="{{ tenant.emergency_contact or '' }}" placeholder="+91 9876543210">
+                </div>
+
+                <!-- Move-in Date -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-calendar" style="color:var(--primary); margin-right:0.4rem;"></i>Move-in Date</label>
+                    <input type="date" name="move_in_date" value="{{ tenant.move_in_date }}">
+                </div>
+
+                <!-- Security Deposit -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-shield-halved" style="color:var(--secondary); margin-right:0.4rem;"></i>Security Deposit (₹)</label>
+                    <input type="number" name="security_deposit" value="{{ tenant.security_deposit }}" step="0.01" min="0">
+                </div>
+
+                <!-- Status -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-circle-dot" style="color:var(--primary); margin-right:0.4rem;"></i>Status</label>
+                    <select name="status">
+                        <option value="Active"   {% if tenant.status == 'Active' %}selected{% endif %}>Active</option>
+                        <option value="Inactive" {% if tenant.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+                        <option value="Left"     {% if tenant.status == 'Left' %}selected{% endif %}>Left</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Submit -->
+            <div style="display:flex; gap:1rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+                <button type="submit" class="btn btn-primary" style="flex:1; padding:0.85rem;">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                </button>
+                <a href="{{ url_for('admin_tenants') }}" class="btn btn-secondary" style="padding:0.85rem 1.5rem;">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- ── Sidebar Info Card ── -->
+    <div style="display:flex; flex-direction:column; gap:1.25rem;">
+
+        <!-- Avatar & Room -->
+        <div class="card" style="text-align:center; padding:2rem;">
+            <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg, var(--primary), var(--primary-hover)); color:white; font-size:2rem; font-weight:800; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; box-shadow:0 4px 16px var(--primary-glow);">
+                {{ tenant.name[0].upper() }}
+            </div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.15rem; font-weight:700; color:var(--text-primary);">{{ tenant.name }}</div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.3rem;">Tenant ID #{{ tenant.tenant_id }}</div>
+
+            {% if tenant.room_number %}
+            <div style="margin-top:1rem;">
+                <span class="badge badge-info" style="font-size:0.85rem; padding:0.35rem 1rem;">
+                    <i class="fa-solid fa-door-open"></i> Room {{ tenant.room_number }}
+                </span>
+            </div>
+            {% endif %}
+
+            <div style="margin-top:0.75rem;">
+                {% if tenant.status == 'Active' %}
+                <span class="badge badge-success">● Active</span>
+                {% else %}
+                <span class="badge badge-danger">{{ tenant.status }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quick Info -->
+        <div class="card" style="padding:1.5rem;">
+            <div style="font-weight:700; color:var(--text-primary); margin-bottom:1rem; font-size:0.9rem;">
+                <i class="fa-solid fa-circle-info" style="color:var(--primary);"></i> Quick Info
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.84rem;">
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:0.6rem;">
+                    <span style="color:var(--text-muted);">Phone</span>
+                    <span style="font-weight:600; color:var(--text-primary);">{{ tenant.phone }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:0.6rem;">
+                    <span style="color:var(--text-muted);">Move-in</span>
+                    <span style="font-weight:600; color:var(--text-primary);">{{ tenant.move_in_date }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:var(--text-muted);">Deposit</span>
+                    <span style="font-weight:700; color:var(--secondary);">₹{{ "%.0f"|format(tenant.security_deposit) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="card" style="padding:1.5rem; border:1px solid var(--danger-light);">
+            <div style="font-weight:700; color:var(--danger); margin-bottom:0.75rem; font-size:0.9rem;">
+                <i class="fa-solid fa-triangle-exclamation"></i> Danger Zone
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.5;">
+                Set status to "Left" to mark this tenant as vacated. This will not delete any records.
+            </p>
+            <form method="POST" action="{{ url_for('admin_edit_tenant', tenant_id=tenant.tenant_id) }}" onsubmit="return confirm('Mark this tenant as Left?')">
+                <input type="hidden" name="name"             value="{{ tenant.name }}">
+                <input type="hidden" name="phone"            value="{{ tenant.phone }}">
+                <input type="hidden" name="email"            value="{{ tenant.email or '' }}">
+                <input type="hidden" name="aadhar"           value="{{ tenant.aadhar or '' }}">
+                <input type="hidden" name="emergency_contact"value="{{ tenant.emergency_contact or '' }}">
+                <input type="hidden" name="move_in_date"     value="{{ tenant.move_in_date }}">
+                <input type="hidden" name="security_deposit" value="{{ tenant.security_deposit }}">
+                <input type="hidden" name="status"           value="Left">
+                <button type="submit" class="btn btn-danger" style="width:100%; font-size:0.82rem;">
+                    <i class="fa-solid fa-door-open"></i> Mark as Left
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

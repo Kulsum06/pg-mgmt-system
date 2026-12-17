@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<body>
+<p><strong>Admin Dashboard Code Snippet (templates/admin/dashboard.html)</strong></p>
+<pre style="font-family: 'Courier New', Courier, monospace; background-color: #f5f5f5; padding: 15px; border: 1px solid #ccc; font-size: 10pt; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word;">
+{% extends "base.html" %}
+{% block content %}
+
+&lt;!-- ── TOP BAR ── --&gt;
+&lt;div class="top-bar"&gt;
+  &lt;h1&gt;Admin Dashboard&lt;/h1&gt;
+  &lt;p&gt;Live overview &middot; {{ now().strftime('%d %b %Y, %I:%M %p') if now else '' }}&lt;/p&gt;
+  &lt;div class="actions"&gt;
+    &lt;a href="{{ url_for('admin_add_tenant') }}" class="btn"&gt;Add Tenant&lt;/a&gt;
+    &lt;a href="{{ url_for('admin_add_room') }}" class="btn"&gt;Add Room&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ── STAT CARDS (Abridged) ── --&gt;
+&lt;div class="stats-grid"&gt;
+  &lt;!-- Total Rooms Card --&gt;
+  &lt;div class="card"&gt;
+    &lt;div class="label"&gt;Total Rooms&lt;/div&gt;
+    &lt;div class="value"&gt;{{ stats.total_rooms }}&lt;/div&gt;
+    &lt;div class="subtext"&gt;
+      {{ stats.vacant_rooms }} vacant &middot; {{ stats.total_rooms - stats.vacant_rooms }} occupied
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Active Tenants Card --&gt;
+  &lt;div class="card"&gt;
+    &lt;div class="label"&gt;Active Tenants&lt;/div&gt;
+    &lt;div class="value"&gt;{{ stats.total_tenants }}&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- [Remaining stat cards omitted for brevity] --&gt;
+&lt;/div&gt;
+
+&lt;!-- ── CHARTS SECTION ── --&gt;
+&lt;div class="charts-section"&gt;
+  &lt;!-- Occupancy Doughnut Chart --&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Room Occupancy&lt;/h3&gt;
+    &lt;canvas id="occupancyChart"&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Room Types Breakdown (Dynamic Jinja Loop) --&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Room Types&lt;/h3&gt;
+    {% for rt in room_types %}
+      &lt;div&gt;{{ rt.room_type }}: {{ rt.cnt }} rooms&lt;/div&gt;
+    {% endfor %}
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ── RECENT PAYMENTS TABLE (Abridged) ── --&gt;
+&lt;div class="table-container"&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Tenant&lt;/th&gt;
+        &lt;th&gt;Amount&lt;/th&gt;
+        &lt;th&gt;Status&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      {% for payment in recent_payments %}
+      &lt;tr&gt;
+        &lt;td&gt;{{ payment.tenant_name }}&lt;/td&gt;
+        &lt;td&gt;₹{{ payment.amount_paid }}&lt;/td&gt;
+        &lt;td&gt;
+          {% if payment.status == 'Paid' %}
+            &lt;span class="badge-success"&gt;Paid&lt;/span&gt;
+          {% else %}
+            &lt;span class="badge-warning"&gt;Pending&lt;/span&gt;
+          {% endif %}
+        &lt;/td&gt;
+      &lt;/tr&gt;
+      {% endfor %}
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;!-- ── CHARTS JAVASCRIPT (Abridged) ── --&gt;
+&lt;script&gt;
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  // Initialize Chart.js Doughnut Chart for Occupancy
+  new Chart(document.getElementById('occupancyChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Occupied', 'Vacant'],
+      datasets: [{
+        data: [{{ stats.total_rooms - stats.vacant_rooms }}, {{ stats.vacant_rooms }}],
+        backgroundColor: ['#6366f1', '#10b981']
+      }]
+    }
+  });
+
+  // [Other charts initialization omitted for brevity]
+});
+&lt;/script&gt;
+{% endblock %}
+</pre>
+</body>
+</html>

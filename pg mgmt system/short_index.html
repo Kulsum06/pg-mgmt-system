@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<body>
+<p><strong>Landing Page Code Snippet (templates/index.html)</strong></p>
+<pre style="font-family: 'Courier New', Courier, monospace; background-color: #f5f5f5; padding: 15px; border: 1px solid #ccc; font-size: 10pt; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word;">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;title&gt;SATYA ELITE | Premium PG Accommodations&lt;/title&gt;
+    &lt;!-- [CSS styling and library links omitted for brevity] --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- ══ NAVBAR ══ --&gt;
+&lt;nav class="lp-nav" id="mainNav"&gt;
+  &lt;div class="lp-logo"&gt;SATYA ELITE&lt;/div&gt;
+  &lt;div class="lp-links"&gt;
+    &lt;a href="#rooms"&gt;Rooms&lt;/a&gt;
+    &lt;a href="#book"&gt;Book Now&lt;/a&gt;
+    &lt;a href="{{ url_for('login') }}" class="lp-btn"&gt;Member Login&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;!-- ══ HERO SECTION ══ --&gt;
+&lt;section class="hero"&gt;
+  &lt;h1&gt;Modern Living, Perfectly Refined.&lt;/h1&gt;
+  &lt;p&gt;Discover SATYA ELITE — where premium comfort meets seamless community.&lt;/p&gt;
+  &lt;a href="#rooms" class="btn-hero"&gt;Explore Rooms&lt;/a&gt;
+&lt;/section&gt;
+
+&lt;!-- ══ RENT CALCULATOR ══ --&gt;
+&lt;section class="section"&gt;
+  &lt;h2&gt;Estimate your monthly stay.&lt;/h2&gt;
+  &lt;div class="calc-card"&gt;
+    &lt;!-- Type selection --&gt;
+    &lt;div class="calc-toggle-group"&gt;
+      &lt;button onclick="setSharing('Single', this)"&gt;Single&lt;/button&gt;
+      &lt;button onclick="setSharing('Double', this)"&gt;Double&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;!-- AC Toggle --&gt;
+    &lt;input type="checkbox" id="acToggle" onchange="updateCalc()"&gt; AC Room
+    &lt;!-- Result --&gt;
+    &lt;div&gt;Est. Rent: &lt;span id="totalRent"&gt;₹12,000&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ══ AVAILABLE ROOMS (Dynamic Jinja2 Loop) ══ --&gt;
+&lt;section class="section" id="rooms"&gt;
+  &lt;h2&gt;Available Rooms&lt;/h2&gt;
+  &lt;div class="rooms-list"&gt;
+    {% if rooms %}
+      {% for room in rooms %}
+      &lt;div class="listing-card"&gt;
+        &lt;h3&gt;Room {{ room.room_number }}&lt;/h3&gt;
+        &lt;div class="price"&gt;₹{{ "%.0f"|format(room.monthly_rent) }}&lt;/div&gt;
+        &lt;div class="type"&gt;{{ room.room_type }} Room {% if room.is_ac %}with AC{% endif %}&lt;/div&gt;
+        &lt;p&gt;{{ room.description }}&lt;/p&gt;
+      &lt;/div&gt;
+      {% endfor %}
+    {% else %}
+      &lt;p&gt;No rooms currently available.&lt;/p&gt;
+    {% endif %}
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ══ INQUIRY FORM ══ --&gt;
+&lt;section id="book"&gt;
+  &lt;form method="POST" action="{{ url_for('book_pg') }}"&gt;
+    &lt;input type="text" name="name" required placeholder="Full name"&gt;
+    &lt;input type="tel" name="phone" required placeholder="Phone number"&gt;
+    &lt;select name="pg_preference" required&gt;
+      &lt;option value="Boys PG"&gt;Boys PG&lt;/option&gt;
+      &lt;option value="Girls PG"&gt;Girls PG&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button type="submit"&gt;Submit Inquiry&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+
+&lt;!-- ══ JAVASCRIPT LOGIC (Abridged) ══ --&gt;
+&lt;script&gt;
+// Dynamic Rent Calculator Logic
+let currentSharing = 'Single';
+const rates = { 'Single': 12000, 'Double': 8500, 'Triple': 6500 };
+
+function setSharing(type, el) {
+  currentSharing = type;
+  // UI active class toggle omitted for brevity
+  updateCalc();
+}
+
+function updateCalc() {
+  let base = rates[currentSharing];
+  // Add AC surcharge if checked
+  if (document.getElementById('acToggle').checked) base += 2500;
+  
+  // Format to INR and update DOM
+  document.getElementById('totalRent').textContent = '₹' + base.toLocaleString();
+}
+
+// [Room filtering and smooth scrolling logic omitted for brevity]
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+</body>
+</html>
